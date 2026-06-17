@@ -1,845 +1,468 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" translate="no">
 <head>
 <meta charset="UTF-8">
-
-  <!-- PWA Manifest -->
-  <link rel="manifest" href="data:application/manifest+json;base64,ewogICJuYW1lIjogIlRyZWlubyBCbGFzdCDigJQgRGllZ28gUGF0cmlvdGEiLAogICJzaG9ydF9uYW1lIjogIlRyZWlubyBCbGFzdCIsCiAgImRlc2NyaXB0aW9uIjogIlBlcnNvbmFsIFRyYWluZXIgVmlydHVhbCDigJQgUHJvdG9jb2xvIGNsw61uaWNvIGRlIGhpcGVydHJvZmlhIiwKICAic3RhcnRfdXJsIjogIi4iLAogICJkaXNwbGF5IjogInN0YW5kYWxvbmUiLAogICJiYWNrZ3JvdW5kX2NvbG9yIjogIiMwQTBGMEEiLAogICJ0aGVtZV9jb2xvciI6ICIjMEEwRjBBIiwKICAib3JpZW50YXRpb24iOiAicG9ydHJhaXQiLAogICJpY29ucyI6IFsKICAgIHsic3JjIjogImRhdGE6aW1hZ2Uvc3ZnK3htbDtiYXNlNjQsUEhOMlp5QjRiV3h1Y3owaWFIUjBjRG92TDNkM2R5NTNNeTV2Y21jdk1qQXdNQzl6ZG1jaUlIWnBaWGRDYjNnOUlqQWdNQ0ExTVRJZ05URXlJajRLSUNBOGNtVmpkQ0IzYVdSMGFEMGlOVEV5SWlCb1pXbG5hSFE5SWpVeE1pSWdjbmc5SWpFd01DSWdabWxzYkQwaUl6QkJNRVl3UVNJdlBnb2dJRHh5WldOMElIZzlJalF3SWlCNVBTSXlNakFpSUhkcFpIUm9QU0k0TUNJZ2FHVnBaMmgwUFNJM01pSWdjbmc5SWpFMklpQm1hV3hzUFNJak5FRkVSVGd3SWk4K0NpQWdQSEpsWTNRZ2VEMGlNemt5SWlCNVBTSXlNakFpSUhkcFpIUm9QU0k0TUNJZ2FHVnBaMmgwUFNJM01pSWdjbmc5SWpFMklpQm1hV3hzUFNJak5FRkVSVGd3SWk4K0NpQWdQSEpsWTNRZ2VEMGlNVEF3SWlCNVBTSXhPVFlpSUhkcFpIUm9QU0kyTUNJZ2FHVnBaMmgwUFNJeE1qQWlJSEo0UFNJeE1pSWdabWxzYkQwaUl6SXlRelUxUlNJdlBnb2dJRHh5WldOMElIZzlJak0xTWlJZ2VUMGlNVGsySWlCM2FXUjBhRDBpTmpBaUlHaGxhV2RvZEQwaU1USXdJaUJ5ZUQwaU1USWlJR1pwYkd3OUlpTXlNa00xTlVVaUx6NEtJQ0E4Y21WamRDQjRQU0l4TlRJaUlIazlJakl6TmlJZ2QybGtkR2c5SWpJd09DSWdhR1ZwWjJoMFBTSTBNQ0lnY25nOUlqSXdJaUJtYVd4c1BTSWpORUZFUlRnd0lpOCtDaUFnUEhSbGVIUWdlRDBpTWpVMklpQjVQU0kwTURBaUlIUmxlSFF0WVc1amFHOXlQU0p0YVdSa2JHVWlJR1p2Ym5RdFptRnRhV3g1UFNKQmNtbGhiQ0JDYkdGamF5eEJjbWxoYkNJZ1ptOXVkQzEzWldsbmFIUTlJamt3TUNJZ1ptOXVkQzF6YVhwbFBTSTNNaUlnWm1sc2JEMGlJelJCUkVVNE1DSStWRUk4TDNSbGVIUStDand2YzNablBnPT0iLCAic2l6ZXMiOiAiMTkyeDE5MiIsICJ0eXBlIjogImltYWdlL3N2Zyt4bWwifSwKICAgIHsic3JjIjogImRhdGE6aW1hZ2Uvc3ZnK3htbDtiYXNlNjQsUEhOMlp5QjRiV3h1Y3owaWFIUjBjRG92TDNkM2R5NTNNeTV2Y21jdk1qQXdNQzl6ZG1jaUlIWnBaWGRDYjNnOUlqQWdNQ0ExTVRJZ05URXlJajRLSUNBOGNtVmpkQ0IzYVdSMGFEMGlOVEV5SWlCb1pXbG5hSFE5SWpVeE1pSWdjbmc5SWpFd01DSWdabWxzYkQwaUl6QkJNRVl3UVNJdlBnb2dJRHh5WldOMElIZzlJalF3SWlCNVBTSXlNakFpSUhkcFpIUm9QU0k0TUNJZ2FHVnBaMmgwUFNJM01pSWdjbmc5SWpFMklpQm1hV3hzUFNJak5FRkVSVGd3SWk4K0NpQWdQSEpsWTNRZ2VEMGlNemt5SWlCNVBTSXlNakFpSUhkcFpIUm9QU0k0TUNJZ2FHVnBaMmgwUFNJM01pSWdjbmc5SWpFMklpQm1hV3hzUFNJak5FRkVSVGd3SWk4K0NpQWdQSEpsWTNRZ2VEMGlNVEF3SWlCNVBTSXhPVFlpSUhkcFpIUm9QU0kyTUNJZ2FHVnBaMmgwUFNJeE1qQWlJSEo0UFNJeE1pSWdabWxzYkQwaUl6SXlRelUxUlNJdlBnb2dJRHh5WldOMElIZzlJak0xTWlJZ2VUMGlNVGsySWlCM2FXUjBhRDBpTmpBaUlHaGxhV2RvZEQwaU1USXdJaUJ5ZUQwaU1USWlJR1pwYkd3OUlpTXlNa00xTlVVaUx6NEtJQ0E4Y21WamRDQjRQU0l4TlRJaUlIazlJakl6TmlJZ2QybGtkR2c5SWpJd09DSWdhR1ZwWjJoMFBTSTBNQ0lnY25nOUlqSXdJaUJtYVd4c1BTSWpORUZFUlRnd0lpOCtDaUFnUEhSbGVIUWdlRDBpTWpVMklpQjVQU0kwTURBaUlIUmxlSFF0WVc1amFHOXlQU0p0YVdSa2JHVWlJR1p2Ym5RdFptRnRhV3g1UFNKQmNtbGhiQ0JDYkdGamF5eEJjbWxoYkNJZ1ptOXVkQzEzWldsbmFIUTlJamt3TUNJZ1ptOXVkQzF6YVhwbFBTSTNNaUlnWm1sc2JEMGlJelJCUkVVNE1DSStWRUk4TDNSbGVIUStDand2YzNablBnPT0iLCAic2l6ZXMiOiAiNTEyeDUxMiIsICJ0eXBlIjogImltYWdlL3N2Zyt4bWwiLCAicHVycG9zZSI6ICJhbnkgbWFza2FibGUifQogIF0KfQ==">
-  
-  <!-- iOS PWA -->
-    <meta name="apple-mobile-web-app-status-bar-style" content="black">
-    <link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj4KICA8cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjEwMCIgZmlsbD0iIzBBMEYwQSIvPgogIDxyZWN0IHg9IjQwIiB5PSIyMjAiIHdpZHRoPSI4MCIgaGVpZ2h0PSI3MiIgcng9IjE2IiBmaWxsPSIjNEFERTgwIi8+CiAgPHJlY3QgeD0iMzkyIiB5PSIyMjAiIHdpZHRoPSI4MCIgaGVpZ2h0PSI3MiIgcng9IjE2IiBmaWxsPSIjNEFERTgwIi8+CiAgPHJlY3QgeD0iMTAwIiB5PSIxOTYiIHdpZHRoPSI2MCIgaGVpZ2h0PSIxMjAiIHJ4PSIxMiIgZmlsbD0iIzIyQzU1RSIvPgogIDxyZWN0IHg9IjM1MiIgeT0iMTk2IiB3aWR0aD0iNjAiIGhlaWdodD0iMTIwIiByeD0iMTIiIGZpbGw9IiMyMkM1NUUiLz4KICA8cmVjdCB4PSIxNTIiIHk9IjIzNiIgd2lkdGg9IjIwOCIgaGVpZ2h0PSI0MCIgcng9IjIwIiBmaWxsPSIjNEFERTgwIi8+CiAgPHRleHQgeD0iMjU2IiB5PSI0MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJBcmlhbCBCbGFjayxBcmlhbCIgZm9udC13ZWlnaHQ9IjkwMCIgZm9udC1zaXplPSI3MiIgZmlsbD0iIzRBREU4MCI+VEI8L3RleHQ+Cjwvc3ZnPg==">
-  
-  <!-- Splash colors -->
-  <meta name="msapplication-TileColor" content="#0A0F0A">
-    
-  <!-- Prevent zoom -->
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-
-<title>Treino Blast — Diego Patriota</title>
+<meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Treino Blast">
+<meta name="theme-color" content="#0A0F0A">
+<title>Treino Blast</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-:root{
-  --bg:#0A0F0A;--surface:#111811;--card:#161E16;--border:#1E2E1E;
-  --green:#4ADE80;--red:#F87171;--orange:#FB923C;--yellow:#FCD34D;
-  --purple:#C084FC;--blue:#60A5FA;--teal:#34D399;--slate:#94A3B8;
-  --text:#E8F5E8;--dim:#9CB89C;--muted:#4A6A4A;
-}
-html,body{height:100%;background:#0A0F0A !important;color:#E8F5E8 !important;font-family:'Inter',system-ui,-apple-system,sans-serif;overflow-x:hidden}
-/* HEADER */
-.hdr{position:sticky;top:0;z-index:100;background:#0A0F0A;border-bottom:1px solid #1E2E1E;padding:env(safe-area-inset-top) 0 0}
-.hdr-inner{padding:14px 16px 0}
-.hdr-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
-.hdr-name{font-size:19px;font-weight:900;letter-spacing:-.02em;color:#FFFFFF}
-.hdr-label{font-size:10px;font-weight:700;letter-spacing:.15em;color:#7AAE7A}
-.inbody{background:#4ADE8015;border:1px solid #4ADE8030;border-radius:8px;padding:5px 11px;text-align:center}
-.inbody span{display:block;font-weight:800}
-.inbody .sc{font-size:10px;color:var(--green)}
-.inbody .sv{font-size:18px;color:var(--green)}
-/* CHIPS */
-.chips{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:12px}
-.chip{font-size:10px;font-weight:700;padding:3px 9px;border-radius:20px}
-.chip-red{color:#FF8080;background:#F8717115;border:1px solid #F8717130}
-.chip-yellow{color:#FFD700;background:#FCD34D15;border:1px solid #FCD34D30}
-.chip-orange{color:#FFA060;background:#FB923C15;border:1px solid #FB923C30}
-/* TABS */
+html,body{height:100%;background:#0A0F0A;color:#E8F5E8;font-family:'Inter',system-ui,-apple-system,sans-serif;overflow-x:hidden}
+:root{--g:#4ADE80;--o:#FB923C;--r:#F87171;--p:#C084FC;--b:#60A5FA;--t:#34D399}
+.hdr{position:sticky;top:0;z-index:100;background:#0A0F0A;border-bottom:1px solid #1E2E1E;padding-top:env(safe-area-inset-top)}
+.hi{padding:14px 16px 0}
+.ht{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.hl{font-size:10px;font-weight:700;letter-spacing:.15em;color:#7AAE7A}
+.hn{font-size:19px;font-weight:900;color:#FFF}
+.ib{background:#4ADE8015;border:1px solid #4ADE8030;border-radius:8px;padding:5px 11px;text-align:center}
+.ib .s{display:block;font-size:10px;font-weight:700;color:var(--g)}
+.ib .v{display:block;font-size:18px;font-weight:900;color:var(--g)}
+.cps{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:12px}
+.cp{font-size:10px;font-weight:700;padding:3px 9px;border-radius:20px}
+.cr{color:#FF8080;background:#F8717115;border:1px solid #F8717130}
+.cy{color:#FFD700;background:#FCD34D15;border:1px solid #FCD34D30}
+.co{color:#FFA060;background:#FB923C15;border:1px solid #FB923C30}
 .tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding-bottom:14px}
-.tab{background:var(--card);border:1.5px solid var(--border);border-radius:10px;padding:10px 4px;cursor:pointer;text-align:center;transition:all .15s;-webkit-user-select:none;user-select:none}
-.tab .tl{font-size:20px;font-weight:900;letter-spacing:-.03em;color:#7AAE7A}
-.tab .tc{font-size:8px;font-weight:800;color:var(--orange);margin-top:2px}
-.tab.on-a,.tab.on-b,.tab.on-c{background:#4ADE8020;border-color:var(--green)}
-.tab.on-a .tl,.tab.on-b .tl,.tab.on-c .tl{color:var(--green)}
-.tab.on-d{background:#FB923C20;border-color:var(--orange)}
-.tab.on-d .tl{color:var(--orange)}
-/* CONTENT */
-.page{display:none;padding:16px;padding-bottom:40px;background:#0A0F0A}
+.tab{background:#161E16;border:1.5px solid #1E2E1E;border-radius:10px;padding:10px 4px;cursor:pointer;text-align:center;-webkit-user-select:none;user-select:none}
+.tab .tl{font-size:20px;font-weight:900;color:#5A8A5A}
+.tab .tc{font-size:8px;font-weight:800;color:var(--o);margin-top:2px}
+.tab.oa{background:#4ADE8020;border-color:var(--g)}.tab.oa .tl{color:var(--g)}
+.tab.od{background:#FB923C20;border-color:var(--o)}.tab.od .tl{color:var(--o)}
+.page{display:none;padding:16px;padding-bottom:80px;background:#0A0F0A}
 .page.active{display:block}
-/* TREINO TITLE */
-.t-title{font-size:23px;font-weight:900;letter-spacing:-.03em;margin-bottom:3px}
-.t-foco{color:#7DC87D;font-size:13px;margin-bottom:14px}
-/* ALERT BOX */
-.abox{border-radius:8px;padding:10px 14px;margin-bottom:8px;font-size:12px;line-height:1.5;border-left-width:3px;border-left-style:solid}
-.abox.red{background:#3D1515;border:1px solid #F8717150;border-left:3px solid #F87171;color:#FFCDD2}
-.abox.orange{background:#3D2010;border:1px solid #FB923C50;border-left:3px solid #FB923C;color:#FFE0B2}
-.abox.green{background:#0F2D18;border:1px solid #4ADE8050;border-left:3px solid #4ADE80;color:#D4FBDF}
-/* GRUPO CARD */
-.grupo{border-radius:10px;border:1px solid #1E2E1E;background:#161E16;margin-bottom:8px;overflow:hidden;transition:border-color .2s}
-.grupo.open{border-color:#4ADE8040;background:#161E16}
-.grupo.open-d{border-color:#FB923C40;background:#1A1408}
-.ghdr{padding:12px 16px;cursor:pointer;display:flex;align-items:center;gap:10px;-webkit-user-select:none;user-select:none}
-.ginfo{flex:1}
-.gbadges{display:flex;align-items:center;gap:7px;margin-bottom:4px;flex-wrap:wrap}
-.badge{font-size:9px;font-weight:800;letter-spacing:.1em;padding:2px 7px;border-radius:4px}
-.b-principal{color:var(--green);background:#4ADE8015;border:1px solid #4ADE8030}
-.b-isolador{color:var(--blue);background:#60A5FA15;border:1px solid #60A5FA30}
-.b-aquecimento{color:#FFD700;background:#FCD34D15;border:1px solid #FCD34D30}
-.b-superset{color:var(--purple);background:#C084FC15;border:1px solid #C084FC30}
-.b-reab{color:#FFA060;background:#FB923C15;border:1px solid #FB923C30}
-.b-core{color:var(--teal);background:#34D39915;border:1px solid #34D39930}
-.b-cardio{color:var(--slate);background:#94A3B815;border:1px solid #94A3B830}
-.scount{color:#A8C8A8;font-size:11px}
-.sdone{color:#8ABE8A;font-size:11px;margin-left:auto}
-.sdone.all{color:var(--green)}
-.gname{color:#E8F5E8;font-size:14px;font-weight:700;line-height:1.3}
-.galerta{color:#FFA060;font-size:11px;font-weight:700;margin-top:4px}
-.chev{color:#7AAE7A;font-size:13px;transition:transform .2s;flex-shrink:0}
-.chev.open{transform:rotate(180deg)}
-.gbody{display:none;padding:0 16px 16px;background:transparent}
-.gbody.open{display:block;background:#161E16;padding-top:4px}
-/* SERIE ROW */
-.srow{display:flex;align-items:center;gap:8px;padding:9px 11px;border-radius:7px;border:1px solid #1E2E1E;background:#0F160F;margin-bottom:4px;transition:all .15s}
-.srow.done{background:#0D2D18;border-color:#4ADE8050}
-.scirc{width:24px;height:24px;border-radius:50%;border:2px solid var(--muted);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:#7AAE7A;flex-shrink:0;cursor:pointer;transition:all .15s}
-.srow.done .scirc{background:var(--green);border-color:var(--green);color:#0A0F0A}
-/* CARGA EDITÁVEL */
-.carga-wrap{display:flex;align-items:center;gap:5px}
-.carga-val{font-size:14px;font-weight:700;color:#FFFFFF;cursor:pointer;background:none;border:none;padding:0;font-family:inherit}
-.carga-val.edited{color:var(--green)}
-.edit-icon{font-size:9px;color:#AAAAAA;background:var(--border);padding:1px 5px;border-radius:3px;cursor:pointer;border:none;font-family:inherit}
-.carga-input{background:#0A0F0A;border:1.5px solid var(--green);border-radius:6px;padding:3px 8px;color:var(--green);font-size:14px;font-weight:700;width:100px;outline:none;font-family:inherit}
-.carga-ok{background:var(--green);border:none;border-radius:5px;padding:3px 8px;color:#0A0F0A;font-weight:800;font-size:12px;cursor:pointer}
-.carga-cancel{background:var(--border);border:none;border-radius:5px;padding:3px 8px;color:#A8D5A8;font-weight:800;font-size:12px;cursor:pointer}
-.sreps{color:#D4EDD4;font-size:13px;font-weight:600}
-.srest{color:#8ABE8A;font-size:11px}
-.scad{color:#6EAA6E;font-size:10px;margin-left:auto;text-align:right;max-width:100px}
-/* VIDEO LINK */
-.vlink{display:inline-flex;align-items:center;gap:5px;margin-top:8px;padding:5px 10px;border-radius:6px;background:#2D0A0A;border:1px solid #FF000050;color:#FF8A80;font-size:11px;font-weight:700;text-decoration:none;cursor:pointer}
-.vlink:hover{background:#FF000025}
-/* SUPERSET */
-.ss-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
-.ss-card{background:#1A0D2A;border:1px solid #C084FC40;border-radius:8px;padding:10px 12px}
-.ss-letter{color:#D090FF;font-size:11px;font-weight:800;margin-bottom:4px}
-.ss-nome{color:#F0FFF0;font-size:12px;font-weight:700;margin-bottom:6px;line-height:1.3}
-.ss-info{color:#D4EDD4;font-size:11px;margin-bottom:2px}
-.ss-cad{color:#7AAE7A;font-size:10px}
-.ss-ciclos{color:#B8E0B8;font-size:12px;margin-bottom:8px}
-/* CARDIO */
-.cardio-card{display:flex;align-items:center;gap:12px;background:#131A13;border:1px solid #1E2E1E;border-radius:10px;padding:12px 16px;margin-bottom:8px}
-.cardio-emoji{font-size:22px}
-.cardio-title{color:#B0C4B0;font-size:13px;font-weight:700}
-.cardio-info{color:#8ABE8A;font-size:12px}
-/* PROGRESSÃO */
-.prog-box{margin-top:8px;padding:7px 10px;border-radius:6px;background:#0A2A0A;border:1px solid #4ADE8040}
-.prog-text{color:#4ADE80;font-size:11px}
-.ref-text{color:#7AC87A;font-size:10px;font-style:italic;margin-top:6px}
-/* MONITORAMENTO */
-.mon-box{background:#2D0A0A;border:1px solid #F8717140;border-radius:10px;padding:16px;margin-top:8px}
-.mon-title{color:var(--red);font-size:13px;font-weight:800;margin-bottom:12px}
-.mon-row{display:flex;gap:12px;padding-bottom:10px;margin-bottom:10px;border-bottom:1px solid #F8717120}
-.mon-row:last-child{padding-bottom:0;margin-bottom:0;border-bottom:none}
-.mon-q{min-width:76px;color:#FFA060;font-size:11px;font-weight:700;padding-top:2px}
-.mon-c{color:#F0FFF0;font-size:12px;margin-bottom:2px}
-.mon-l{color:#FF7070;font-size:11px}
-/* REGRAS */
-.rules{margin-top:12px;background:#0D200D;border:1px solid #1E3E1E;border-radius:10px;padding:14px}
-.rules-title{color:#4ADE80;font-size:11px;font-weight:800;letter-spacing:.1em;margin-bottom:10px}
-.rule-row{display:flex;gap:10px;margin-bottom:4px}
-.rule-ex{color:#A8D5A8;font-size:12px;font-family:monospace;min-width:90px}
-.rule-ac{color:#A8C8A8;font-size:12px}
-.rule-note{color:#7AAE7A;font-size:11px;margin-top:8px}
-.deload{margin-top:10px;background:#1A1800;border:1px solid #FCD34D30;border-radius:10px;padding:14px}
-.deload-title{color:#FFD700;font-size:11px;font-weight:800;margin-bottom:6px}
-.deload-text{color:#A8C8A8;font-size:12px;line-height:1.6}
-/* BOTÕES */
-.btn-row{display:flex;gap:8px;margin-top:14px}
-.btn{flex:1;background:#1A2A1A;border:1px solid #2E4E2E;border-radius:8px;padding:11px;color:#AACCAA;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit;transition:all .15s}
-.btn:active{transform:scale(.97)}
-/* TOAST */
-.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:#4ADE80;color:#0A0F0A;font-size:12px;font-weight:800;padding:8px 18px;border-radius:20px;z-index:999;transition:transform .3s;pointer-events:none}
+.tt{font-size:23px;font-weight:900;margin-bottom:3px}
+.tf{color:#A8D5A8;font-size:13px;margin-bottom:14px}
+.ab{border-radius:8px;padding:10px 14px;margin-bottom:8px;font-size:12px;line-height:1.5}
+.ab.red{background:#3D1515;border:1px solid #F8717140;border-left:3px solid #F87171;color:#FFCDD2}
+.ab.or{background:#3D2010;border:1px solid #FB923C40;border-left:3px solid #FB923C;color:#FFE0B2}
+.ab.gn{background:#0F2D18;border:1px solid #4ADE8040;border-left:3px solid #4ADE80;color:#D4FBDF}
+.gp{border-radius:10px;border:1px solid #1E2E1E;background:#161E16;margin-bottom:8px;overflow:hidden}
+.gp.oa{border-color:#4ADE8040}.gp.od{border-color:#FB923C40;background:#1A1408}
+.gh{padding:12px 16px;cursor:pointer;display:flex;align-items:center;gap:10px;-webkit-user-select:none;user-select:none}
+.gi{flex:1}
+.gb2{display:flex;align-items:center;gap:7px;margin-bottom:4px;flex-wrap:wrap}
+.bge{font-size:9px;font-weight:800;letter-spacing:.1em;padding:2px 7px;border-radius:4px}
+.bpr{color:var(--g);background:#4ADE8015;border:1px solid #4ADE8030}
+.bis{color:var(--b);background:#60A5FA15;border:1px solid #60A5FA30}
+.baq{color:#FFD700;background:#FCD34D15;border:1px solid #FCD34D30}
+.bss{color:var(--p);background:#C084FC15;border:1px solid #C084FC30}
+.brb{color:#FFA060;background:#FB923C15;border:1px solid #FB923C30}
+.bco{color:var(--t);background:#34D39915;border:1px solid #34D39930}
+.sc{color:#A8C8A8;font-size:11px}
+.sd{color:#8ABE8A;font-size:11px;margin-left:auto}.sd.all{color:var(--g)}
+.gn2{color:#E8F5E8;font-size:14px;font-weight:700;line-height:1.3}
+.gal{color:#FFA060;font-size:11px;font-weight:700;margin-top:4px}
+.chv{color:#4A6A4A;font-size:13px;transition:transform .2s;flex-shrink:0}
+.chv.op{transform:rotate(180deg)}
+.gbdy{display:none;padding:0 16px 16px}.gbdy.op{display:block}
+.sr{display:flex;align-items:center;gap:8px;padding:9px 11px;border-radius:7px;border:1px solid #1E2E1E;background:#0F160F;margin-bottom:4px}
+.sr.dn{background:#0D2D18;border-color:#4ADE8050}
+.sc2{width:24px;height:24px;border-radius:50%;border:2px solid #5A8A5A;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:#5A8A5A;flex-shrink:0;cursor:pointer;-webkit-user-select:none;user-select:none}
+.sr.dn .sc2{background:var(--g);border-color:var(--g);color:#0A0F0A}
+.cw{display:flex;align-items:center;gap:5px}
+.cv{font-size:14px;font-weight:700;color:#FFF;cursor:pointer;background:none;border:none;padding:0;font-family:inherit}
+.cv.ed{color:var(--g)}
+.ei{font-size:9px;color:#AAA;background:#1E2E1E;padding:1px 5px;border-radius:3px;cursor:pointer;border:none;font-family:inherit}
+.ci2{background:#0A0F0A;border:1.5px solid var(--g);border-radius:6px;padding:3px 8px;color:var(--g);font-size:14px;font-weight:700;width:100px;outline:none;font-family:inherit}
+.cok{background:var(--g);border:none;border-radius:5px;padding:3px 8px;color:#0A0F0A;font-weight:800;font-size:12px;cursor:pointer}
+.ccl{background:#1E2E1E;border:none;border-radius:5px;padding:3px 8px;color:#9CB89C;font-weight:800;font-size:12px;cursor:pointer}
+.rp{color:#D4EDD4;font-size:12px;font-weight:600}
+.rs{color:#8ABE8A;font-size:11px}
+.rc{color:#6EAA6E;font-size:10px;margin-left:auto;text-align:right;max-width:110px}
+.ssG{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.ssC{background:#1A0D2A;border:1px solid #C084FC40;border-radius:8px;padding:10px 12px}
+.ssL{color:#D090FF;font-size:11px;font-weight:800;margin-bottom:4px}
+.ssN{color:#F0FFF0;font-size:12px;font-weight:700;margin-bottom:6px;line-height:1.3}
+.ssW{margin-bottom:4px}.ssI{color:#D4EDD4;font-size:11px;margin-bottom:2px}.ssK{color:#7AAE7A;font-size:10px}
+.ssCy{color:#B8E0B8;font-size:12px;margin-bottom:8px}
+.cc{display:flex;align-items:center;gap:12px;background:#131A13;border:1px solid #1E2E1E;border-radius:10px;padding:12px 16px;margin-bottom:8px}
+.ce{font-size:22px}.ct{color:#B0C4B0;font-size:13px;font-weight:700}.ci3{color:#8ABE8A;font-size:12px}
+.pb{margin-top:8px;padding:7px 10px;border-radius:6px;background:#0A2A0A;border:1px solid #4ADE8040}
+.pt{color:var(--g);font-size:11px}
+.rf{color:#7AC87A;font-size:10px;font-style:italic;margin-top:6px}
+.vl{display:inline-flex;align-items:center;gap:5px;margin-top:8px;padding:5px 10px;border-radius:6px;background:#2D0A0A;border:1px solid #FF000050;color:#FF8A80;font-size:11px;font-weight:700;text-decoration:none}
+.mb{background:#2D0A0A;border:1px solid #F8717140;border-radius:10px;padding:16px;margin-top:8px}
+.mt{color:var(--r);font-size:13px;font-weight:800;margin-bottom:12px}
+.mr{display:flex;gap:12px;padding-bottom:10px;margin-bottom:10px;border-bottom:1px solid #F8717120}
+.mr:last-child{padding-bottom:0;margin-bottom:0;border-bottom:none}
+.mq{min-width:76px;color:#FFA060;font-size:11px;font-weight:700;padding-top:2px}
+.mc{color:#F0FFF0;font-size:12px;margin-bottom:2px}.ml{color:#FF7070;font-size:11px}
+.rb{margin-top:12px;background:#0D200D;border:1px solid #1E3E1E;border-radius:10px;padding:14px}
+.rt{color:var(--g);font-size:11px;font-weight:800;letter-spacing:.1em;margin-bottom:10px}
+.rr{display:flex;gap:10px;margin-bottom:4px}
+.rx{color:#B8D8B8;font-size:12px;font-family:monospace;min-width:90px}
+.ra{color:#A8C8A8;font-size:12px}.rn{color:#7AAE7A;font-size:11px;margin-top:8px}
+.dl{margin-top:10px;background:#1A1800;border:1px solid #FCD34D30;border-radius:10px;padding:14px}
+.dt{color:#FFD700;font-size:11px;font-weight:800;margin-bottom:6px}
+.dd{color:#A8C8A8;font-size:12px;line-height:1.6}
+.btr{display:flex;gap:8px;margin-top:14px}
+.btn{flex:1;background:#1A2A1A;border:1px solid #2E4E2E;border-radius:8px;padding:11px;color:#AACCAA;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit}
+.toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%) translateY(80px);background:#4ADE80;color:#0A0F0A;font-size:12px;font-weight:800;padding:8px 18px;border-radius:20px;z-index:999;transition:transform .3s;pointer-events:none}
 .toast.show{transform:translateX(-50%) translateY(0)}
+.ibar{position:fixed;bottom:0;left:0;right:0;max-width:480px;margin:0 auto;background:#0D1F0D;border-top:1px solid #2E4E2E;padding:10px 16px;z-index:300;display:flex;align-items:center;justify-content:space-between}
+.obs{margin-top:6px;padding:6px 10px;background:#1A1200;border:1px solid #FCD34D25;border-radius:6px;color:#FFD700;font-size:11px}
+.slbl{color:#A8C8A8;font-size:11px;font-weight:700;margin:8px 0 4px}
 </style>
 </head>
 <body>
-
-
-<div id="splash" style="position:fixed;inset:0;background:#0A0F0A;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity 0.4s">
-  <svg width="100" height="100" viewBox="0 0 512 512" style="margin-bottom:24px;border-radius:22px">
-    <rect width="512" height="512" rx="100" fill="#0A0F0A"/>
-    <rect x="40" y="220" width="80" height="72" rx="16" fill="#4ADE80"/>
-    <rect x="392" y="220" width="80" height="72" rx="16" fill="#4ADE80"/>
-    <rect x="100" y="196" width="60" height="120" rx="12" fill="#22C55E"/>
-    <rect x="352" y="196" width="60" height="120" rx="12" fill="#22C55E"/>
-    <rect x="152" y="236" width="208" height="40" rx="20" fill="#4ADE80"/>
-    <text x="256" y="400" text-anchor="middle" font-family="Arial Black,Arial" font-weight="900" font-size="72" fill="#4ADE80">TB</text>
-  </svg>
-  <div style="color:#4ADE80;font-size:22px;font-weight:900;letter-spacing:-0.02em">Treino Blast</div>
-  <div style="color:#4A6A4A;font-size:13px;margin-top:6px">Diego Patriota</div>
-  <div style="margin-top:40px;width:48px;height:3px;background:#1E2E1E;border-radius:2px;overflow:hidden">
-    <div id="splash-bar" style="width:0%;height:100%;background:#4ADE80;transition:width 0.8s ease-out"></div>
-  </div>
-</div>
-<script>
-window.addEventListener('load', function() {
-  var bar = document.getElementById('splash-bar');
-  var splash = document.getElementById('splash');
-  setTimeout(function() { bar.style.width = '100%'; }, 50);
-  setTimeout(function() { 
-    splash.style.opacity = '0'; 
-    setTimeout(function() { splash.style.display = 'none'; }, 400);
-  }, 900);
-});
-</script>
-
-<div class="hdr">
-<div class="hdr-inner">
-  <div class="hdr-top">
-    <div>
-      <div class="hdr-label">PERSONAL TRAINER</div>
-      <div class="hdr-name">Diego Patriota</div>
-    </div>
-    <div style="display:flex;align-items:center;gap:8px">
-      <div id="saved-badge" style="display:none;color:var(--green);font-size:11px;font-weight:700">✓ Salvo</div>
-      <div class="inbody"><span class="sc">InBody</span><span class="sv">98/100</span></div>
-    </div>
-  </div>
-  <div class="chips">
-    <span class="chip chip-red">🔴 JE: Ruptura tendão</span>
-    <span class="chip chip-yellow">🟡 JD: Tendinopatia</span>
-    <span class="chip chip-orange">⚠ Prolactina ↑</span>
-    <span class="chip chip-orange">⚠ Ácido Úrico ↑</span>
-  </div>
-  <div class="tabs">
-    <div class="tab on-a" id="tab-A" onclick="showTreino('A')"><div class="tl">A</div></div>
-    <div class="tab" id="tab-B" onclick="showTreino('B')"><div class="tl">B</div></div>
-    <div class="tab" id="tab-C" onclick="showTreino('C')"><div class="tl">C</div></div>
-    <div class="tab" id="tab-D" onclick="showTreino('D')"><div class="tl">D</div><div class="tc">CLÍNICO</div></div>
-  </div>
-</div>
-</div>
-
-<div id="toast" class="toast">✓ Carga salva</div>
-
-<!-- ══════════════ TREINO A ══════════════ -->
+<div id="splash" style="position:fixed;inset:0;background:#0A0F0A;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .4s"><svg width="90" height="90" viewBox="0 0 512 512" style="margin-bottom:20px;border-radius:20px"><rect width="512" height="512" rx="100" fill="#0A0F0A"/><rect x="40" y="220" width="80" height="72" rx="16" fill="#4ADE80"/><rect x="392" y="220" width="80" height="72" rx="16" fill="#4ADE80"/><rect x="100" y="196" width="60" height="120" rx="12" fill="#22C55E"/><rect x="352" y="196" width="60" height="120" rx="12" fill="#22C55E"/><rect x="152" y="236" width="208" height="40" rx="20" fill="#4ADE80"/><text x="256" y="400" text-anchor="middle" font-family="Arial Black,Arial" font-weight="900" font-size="72" fill="#4ADE80">TB</text></svg><div style="color:#4ADE80;font-size:22px;font-weight:900">Treino Blast</div><div style="color:#4A6A4A;font-size:13px;margin-top:4px">Diego Patriota</div><div style="margin-top:32px;width:48px;height:3px;background:#1E2E1E;border-radius:2px;overflow:hidden"><div id="sbar" style="width:0%;height:100%;background:#4ADE80;transition:width .8s ease-out"></div></div></div>
+<div id="toast" class="toast">OK Carga salva</div>
+<div class="hdr"><div class="hi"><div class="ht"><div><div class="hl">PERSONAL TRAINER</div><div class="hn">Diego Patriota</div></div><div style="display:flex;align-items:center;gap:8px"><div id="sv" style="display:none;color:var(--g);font-size:11px;font-weight:700">OK Salvo</div><div class="ib"><span class="s">InBody</span><span class="v">98/100</span></div></div></div><div class="cps"><span class="cp cr">JE: Ruptura tendao</span><span class="cp cy">JD: Tendinopatia</span><span class="cp co">Prolactina up</span><span class="cp co">Acido Urico up</span></div><div class="tabs"><div class="tab oa" id="tab-A" onclick="showT('A')"><div class="tl">A</div></div><div class="tab" id="tab-B" onclick="showT('B')"><div class="tl">B</div></div><div class="tab" id="tab-C" onclick="showT('C')"><div class="tl">C</div></div><div class="tab" id="tab-D" onclick="showT('D')"><div class="tl">D</div><div class="tc">CLINICO</div></div></div></div></div>
 <div class="page active" id="page-A">
-<div class="t-title" style="color:var(--green)">TREINO A</div>
-<div class="t-foco">Peito · Ombro · Tríceps · Core · Panturrilha</div>
-<div class="abox green">✅ Sem restrições — protocolo original mantido</div>
-
-<!-- Aquecimento Supino Inclinado -->
-<div class="grupo" id="g-A_aq1">
-  <div class="ghdr" onclick="toggleGrupo('A_aq1','a')">
-    <div class="ginfo"><div class="gbadges"><span class="badge b-aquecimento">AQUECIMENTO</span></div><div class="gname">Supino Inclinado Máquina</div></div>
-    <span class="chev" id="chev-A_aq1">▾</span>
-  </div>
-  <div class="gbody" id="body-A_aq1">
-    <div class="srow" id="sr-A_aq1_1"><div class="scirc" onclick="toggleDone('A_aq1_1')">1</div><div class="carga-wrap" id="cw-A_aq1_1"></div><span class="sreps">× 10–12</span><span class="srest">· 30–40s</span></div>
-    <div class="srow" id="sr-A_aq1_2"><div class="scirc" onclick="toggleDone('A_aq1_2')">2</div><div class="carga-wrap" id="cw-A_aq1_2"></div><span class="sreps">× 6–8</span><span class="srest">· 40–60s</span></div>
-    <div class="srow" id="sr-A_aq1_3"><div class="scirc" onclick="toggleDone('A_aq1_3')">3</div><div class="carga-wrap" id="cw-A_aq1_3"></div><span class="sreps">× 3–5</span><span class="srest">· 60–90s</span></div>
-    <a class="vlink" href="https://www.youtube.com/results?search_query=supino+inclinado+máquina+execução" target="_blank">▶ Ver execução no YouTube</a>
-  </div>
+<div class="tt" style="color:var(--g)">TREINO A</div>
+<div class="tf">Peito - Ombro Lateral - Triceps - Core - Panturrilha</div>
+<div class="ab gn">Sem restricoes - protocolo original completo</div>
+<div class="gp" id="g-Aaq1"><div class="gh" onclick="tog('Aaq1','a')"><div class="gi"><div class="gb2"><span class="bge baq">AQUECIMENTO</span></div><div class="gn2">Aquecimento - Supino Inclinado Maquina</div></div><span class="chv" id="ch-Aaq1">&#9660;</span></div><div class="gbdy" id="b-Aaq1"><div class="sr" id="sr-Aaq1a"><div class="sc2" onclick="td('Aaq1a',this)">1</div><div class="cw" id="cw-Aaq1a"></div><span class="rp">&#215; 10-12</span><span class="rs">&#183; 30-40s</span><span class="rc">15/15 kg</span></div>
+<div class="sr" id="sr-Aaq1b"><div class="sc2" onclick="td('Aaq1b',this)">2</div><div class="cw" id="cw-Aaq1b"></div><span class="rp">&#215; 6-8</span><span class="rs">&#183; 40-60s</span><span class="rc">25/25 kg</span></div>
+<div class="sr" id="sr-Aaq1c"><div class="sc2" onclick="td('Aaq1c',this)">3</div><div class="cw" id="cw-Aaq1c"></div><span class="rp">&#215; 3-5</span><span class="rs">&#183; 60-90s</span><span class="rc">30/30 kg</span></div>
+</div></div>
+<div class="gp" id="g-Ap1"><div class="gh" onclick="tog('Ap1','a')"><div class="gi"><div class="gb2"><span class="bge bpr">PRINCIPAL</span><span class="sc">4 s&#233;ries</span><span class="sd" id="sd-Ap1">0/4</span></div><div class="gn2">Supino Inclinado Maquina</div></div><span class="chv" id="ch-Ap1">&#9660;</span></div><div class="gbdy" id="b-Ap1"><div class="sr" id="sr-Ap1a"><div class="sc2" onclick="td('Ap1a',this)">1</div><div class="cw" id="cw-Ap1a"></div><span class="rp">&#215; 6-10</span><span class="rs">&#183; 3 min</span><span class="rc">Descer 2s subir ctrl</span></div>
+<div class="sr" id="sr-Ap1b"><div class="sc2" onclick="td('Ap1b',this)">2</div><div class="cw" id="cw-Ap1b"></div><span class="rp">&#215; 6-10</span><span class="rs">&#183; 3 min</span></div>
+<div class="sr" id="sr-Ap1c"><div class="sc2" onclick="td('Ap1c',this)">3</div><div class="cw" id="cw-Ap1c"></div><span class="rp">&#215; 6-10</span><span class="rs">&#183; 3 min</span></div>
+<div class="sr" id="sr-Ap1d"><div class="sc2" onclick="td('Ap1d',this)">4</div><div class="cw" id="cw-Ap1d"></div><span class="rp">&#215; 6-10</span><span class="rs">&#183; 3 min</span></div>
+<div class="pb"><span class="pt">&#128200; 10/10/10/10 aumentar carga</span></div>
+<a class="vl" href="https://www.youtube.com/results?search_query=supino+inclinado+maquina+execucao" target="_blank">&#9654; Ver execu&#231;&#227;o</a>
+</div></div>
+<div class="gp" id="g-Aaq2"><div class="gh" onclick="tog('Aaq2','a')"><div class="gi"><div class="gb2"><span class="bge baq">AQUECIMENTO</span></div><div class="gn2">Aquecimento - Supino Reto Maquina</div></div><span class="chv" id="ch-Aaq2">&#9660;</span></div><div class="gbdy" id="b-Aaq2"><div class="sr" id="sr-Aaq2a"><div class="sc2" onclick="td('Aaq2a',this)">1</div><div class="cw" id="cw-Aaq2a"></div><span class="rp">&#215; 6-8</span><span class="rs">&#183; 40-60s</span><span class="rc">Carga moderada</span></div>
+</div></div>
+<div class="gp" id="g-Ap2"><div class="gh" onclick="tog('Ap2','a')"><div class="gi"><div class="gb2"><span class="bge bpr">PRINCIPAL</span><span class="sc">3 s&#233;ries</span><span class="sd" id="sd-Ap2">0/3</span></div><div class="gn2">Supino Reto Maquina</div></div><span class="chv" id="ch-Ap2">&#9660;</span></div><div class="gbdy" id="b-Ap2"><div class="sr" id="sr-Ap2a"><div class="sc2" onclick="td('Ap2a',this)">1</div><div class="cw" id="cw-Ap2a"></div><span class="rp">&#215; 6-10</span><span class="rs">&#183; 2-3 min</span><span class="rc">Descer 2s subir ctrl</span></div>
+<div class="sr" id="sr-Ap2b"><div class="sc2" onclick="td('Ap2b',this)">2</div><div class="cw" id="cw-Ap2b"></div><span class="rp">&#215; 6-10</span><span class="rs">&#183; 2-3 min</span></div>
+<div class="sr" id="sr-Ap2c"><div class="sc2" onclick="td('Ap2c',this)">3</div><div class="cw" id="cw-Ap2c"></div><span class="rp">&#215; 6-10</span><span class="rs">&#183; 2-3 min</span></div>
+<div class="pb"><span class="pt">&#128200; 10/10/10 aumentar carga</span></div>
+<a class="vl" href="https://www.youtube.com/results?search_query=supino+reto+maquina+execucao" target="_blank">&#9654; Ver execu&#231;&#227;o</a>
+</div></div>
+<div class="gp" id="g-Ai1"><div class="gh" onclick="tog('Ai1','a')"><div class="gi"><div class="gb2"><span class="bge bis">ISOLADOR</span><span class="sc">3 s&#233;ries</span><span class="sd" id="sd-Ai1">0/3</span></div><div class="gn2">Crossover</div></div><span class="chv" id="ch-Ai1">&#9660;</span></div><div class="gbdy" id="b-Ai1"><div class="sr" id="sr-Ai1a"><div class="sc2" onclick="td('Ai1a',this)">1</div><div class="cw" id="cw-Ai1a"></div><span class="rp">&#215; 10-15</span><span class="rs">&#183; 60-75s</span><span class="rc">1s contracao 2s volta</span></div>
+<div class="sr" id="sr-Ai1b"><div class="sc2" onclick="td('Ai1b',this)">2</div><div class="cw" id="cw-Ai1b"></div><span class="rp">&#215; 10-15</span><span class="rs">&#183; 60-75s</span></div>
+<div class="sr" id="sr-Ai1c"><div class="sc2" onclick="td('Ai1c',this)">3</div><div class="cw" id="cw-Ai1c"></div><span class="rp">&#215; 10-15</span><span class="rs">&#183; 60-75s</span></div>
+<div class="pb"><span class="pt">&#128200; 15/15/15 aumentar carga</span></div>
+<a class="vl" href="https://www.youtube.com/results?search_query=crossover+peitoral+execucao" target="_blank">&#9654; Ver execu&#231;&#227;o</a>
+</div></div>
+<div class="gp" id="g-Ass1"><div class="gh" onclick="tog('Ass1','a')"><div class="gi"><div class="gb2"><span class="bge bss">SUPERSET</span><span class="sc">3 ciclos</span></div><div class="gn2">Elevacao Lateral em Pe + Abdominal</div></div><span class="chv" id="ch-Ass1">&#9660;</span></div><div class="gbdy" id="b-Ass1"><div class="ssG"><div class="ssC"><div class="ssL">A</div><div class="ssN">Elevacao Lateral em Pe</div><div class="ssW" id="cw-Ass1a"></div><div class="ssI">10-15 reps</div><div class="ssK">1s topo descer 2-3s</div></div><div class="ssC"><div class="ssL">B</div><div class="ssN">Abdominal no Colchao</div><div class="ssW" id="cw-Ass1b"></div><div class="ssI">15-20 reps</div><div class="ssK">1s contraindo</div></div></div><div class="ssCy">&#128260; 3 ciclos &#183; descanso 45-60s</div><div class="pb"><span class="pt">&#128200; Elevacao: 15/15/15 aumentar. Abdominal: 20/20/20 progressao</span></div>
+<a class="vl" href="https://www.youtube.com/results?search_query=elevacao+lateral+halter+execucao" target="_blank">&#9654; Ver execu&#231;&#227;o</a>
+</div></div>
+<div class="gp" id="g-Ai2"><div class="gh" onclick="tog('Ai2','a')"><div class="gi"><div class="gb2"><span class="bge bis">ISOLADOR</span><span class="sc">3 s&#233;ries</span><span class="sd" id="sd-Ai2">0/3</span></div><div class="gn2">Triceps Corda</div></div><span class="chv" id="ch-Ai2">&#9660;</span></div><div class="gbdy" id="b-Ai2"><div class="sr" id="sr-Ai2a"><div class="sc2" onclick="td('Ai2a',this)">1</div><div class="cw" id="cw-Ai2a"></div><span class="rp">&#215; 10-15</span><span class="rs">&#183; 60-75s</span><span class="rc">1s embaixo 2-3s volta</span></div>
+<div class="sr" id="sr-Ai2b"><div class="sc2" onclick="td('Ai2b',this)">2</div><div class="cw" id="cw-Ai2b"></div><span class="rp">&#215; 10-15</span><span class="rs">&#183; 60-75s</span></div>
+<div class="sr" id="sr-Ai2c"><div class="sc2" onclick="td('Ai2c',this)">3</div><div class="cw" id="cw-Ai2c"></div><span class="rp">&#215; 10-15</span><span class="rs">&#183; 60-75s</span></div>
+<div class="pb"><span class="pt">&#128200; 15/15/15 cotovelos estaveis aumentar</span></div>
+<a class="vl" href="https://www.youtube.com/results?search_query=triceps+corda+execucao" target="_blank">&#9654; Ver execu&#231;&#227;o</a>
+</div></div>
+<div class="gp" id="g-Ai3"><div class="gh" onclick="tog('Ai3','a')"><div class="gi"><div class="gb2"><span class="bge bis">ISOLADOR</span><span class="sc">1-2 s&#233;ries</span></div><div class="gn2">Triceps Frances (acima da cabeca)</div></div><span class="chv" id="ch-Ai3">&#9660;</span></div><div class="gbdy" id="b-Ai3"><div class="sr" id="sr-Ai3a"><div class="sc2" onclick="td('Ai3a',this)">1</div><div class="cw" id="cw-Ai3a"></div><span class="rp">&#215; 10-15</span><span class="rs">&#183; 60s</span><span class="rc">Alongar descer 2-3s</span></div>
+<div class="sr" id="sr-Ai3b"><div class="sc2" onclick="td('Ai3b',this)">2</div><div class="cw" id="cw-Ai3b"></div><span class="rp">&#215; 10-15</span><span class="rs">&#183; 60s</span></div>
+<div class="obs">2 series se recuperado. 1 se triceps muito fadigado</div>
+<div class="pb"><span class="pt">&#128200; 15/15 boa amplitude aumentar</span></div>
+<a class="vl" href="https://www.youtube.com/results?search_query=triceps+frances+execucao" target="_blank">&#9654; Ver execu&#231;&#227;o</a>
+</div></div>
+<div class="gp" id="g-Aaq3"><div class="gh" onclick="tog('Aaq3','a')"><div class="gi"><div class="gb2"><span class="bge baq">AQUECIMENTO</span></div><div class="gn2">Aquecimento - Panturrilha Sentada</div></div><span class="chv" id="ch-Aaq3">&#9660;</span></div><div class="gbdy" id="b-Aaq3"><div class="sr" id="sr-Aaq3a"><div class="sc2" onclick="td('Aaq3a',this)">1</div><div class="cw" id="cw-Aaq3a"></div><span class="rp">&#215; 15-20</span><span class="rs">&#183; 30-40s</span><span class="rc">Metade da carga</span></div>
+</div></div>
+<div class="gp" id="g-Ap3"><div class="gh" onclick="tog('Ap3','a')"><div class="gi"><div class="gb2"><span class="bge bpr">PRINCIPAL</span><span class="sc">4 s&#233;ries</span><span class="sd" id="sd-Ap3">0/4</span></div><div class="gn2">Panturrilha Sentada</div></div><span class="chv" id="ch-Ap3">&#9660;</span></div><div class="gbdy" id="b-Ap3"><div class="sr" id="sr-Ap3a"><div class="sc2" onclick="td('Ap3a',this)">1</div><div class="cw" id="cw-Ap3a"></div><span class="rp">&#215; 12-20</span><span class="rs">&#183; 45-60s</span><span class="rc">1s topo 2-3s descer</span></div>
+<div class="sr" id="sr-Ap3b"><div class="sc2" onclick="td('Ap3b',this)">2</div><div class="cw" id="cw-Ap3b"></div><span class="rp">&#215; 12-20</span><span class="rs">&#183; 45-60s</span></div>
+<div class="sr" id="sr-Ap3c"><div class="sc2" onclick="td('Ap3c',this)">3</div><div class="cw" id="cw-Ap3c"></div><span class="rp">&#215; 12-20</span><span class="rs">&#183; 45-60s</span></div>
+<div class="sr" id="sr-Ap3d"><div class="sc2" onclick="td('Ap3d',this)">4</div><div class="cw" id="cw-Ap3d"></div><span class="rp">&#215; 12-20</span><span class="rs">&#183; 45-60s</span></div>
+<div class="pb"><span class="pt">&#128200; 20/20/20/20 amplitude completa aumentar</span></div>
+</div></div>
+<div class="cc"><div class="ce">&#128693;</div><div><div class="ct">Cardio &#8212; Bike</div><div class="ci3">15-20 min &#183; Leve a moderada</div></div></div>
+<div class="rb"><div class="rt">REGRA DE PROGRESSAO</div><div class="rr"><span class="rx">10/10/10/10</span><span class="ra">&#8594; aumentar carga</span></div><div class="rr"><span class="rx">10/9/8/7</span><span class="ra">&#8594; manter carga</span></div><div class="rr"><span class="rx">6/5/5/4</span><span class="ra">&#8594; carga alta demais</span></div><div class="rn">RIR 1&#8211;3 &#183; Isoladores podem chegar perto da falha</div></div><div class="dl"><div class="dt">DELOAD &#8212; a cada 5&#8211;7 semanas</div><div class="dd">Carga caindo &#183; Sono pior &#183; Dores articulares &#183; Motivacao baixa</div></div><div class="btr"><button class="btn" onclick="resetDone()">Resetar sessao</button><button class="btn" onclick="resetCargas()">Restaurar cargas</button></div>
 </div>
-
-<!-- Supino Inclinado Principal -->
-<div class="grupo" id="g-A_p1">
-  <div class="ghdr" onclick="toggleGrupo('A_p1','a')">
-    <div class="ginfo"><div class="gbadges"><span class="badge b-principal">PRINCIPAL</span><span class="scount">4 séries</span><span class="sdone" id="sd-A_p1">0/4</span></div><div class="gname">Supino Inclinado Máquina</div></div>
-    <span class="chev" id="chev-A_p1">▾</span>
-  </div>
-  <div class="gbody" id="body-A_p1">
-    <div class="srow" id="sr-A_p1_1"><div class="scirc" onclick="toggleDone('A_p1_1')">1</div><div class="carga-wrap" id="cw-A_p1_1"></div><span class="sreps">× 6–10</span><span class="srest">· 3 min</span><span class="scad">Descer 2s · subir ctrl</span></div>
-    <div class="srow" id="sr-A_p1_2"><div class="scirc" onclick="toggleDone('A_p1_2')">2</div><div class="carga-wrap" id="cw-A_p1_2"></div><span class="sreps">× 6–10</span><span class="srest">· 3 min</span></div>
-    <div class="srow" id="sr-A_p1_3"><div class="scirc" onclick="toggleDone('A_p1_3')">3</div><div class="carga-wrap" id="cw-A_p1_3"></div><span class="sreps">× 6–10</span><span class="srest">· 3 min</span></div>
-    <div class="srow" id="sr-A_p1_4"><div class="scirc" onclick="toggleDone('A_p1_4')">4</div><div class="carga-wrap" id="cw-A_p1_4"></div><span class="sreps">× 6–10</span><span class="srest">· 3 min</span></div>
-    <div class="prog-box"><span class="prog-text">📈 10/10/10/10 → aumentar carga</span></div>
-    <a class="vlink" href="https://www.youtube.com/results?search_query=supino+inclinado+máquina+hipertrofia" target="_blank">▶ Ver execução no YouTube</a>
-  </div>
-</div>
-
-<!-- Supino Reto -->
-<div class="grupo" id="g-A_p2">
-  <div class="ghdr" onclick="toggleGrupo('A_p2','a')">
-    <div class="ginfo"><div class="gbadges"><span class="badge b-principal">PRINCIPAL</span><span class="scount">3 séries</span><span class="sdone" id="sd-A_p2">0/3</span></div><div class="gname">Supino Reto Máquina</div></div>
-    <span class="chev" id="chev-A_p2">▾</span>
-  </div>
-  <div class="gbody" id="body-A_p2">
-    <div class="srow" id="sr-A_p2_1"><div class="scirc" onclick="toggleDone('A_p2_1')">1</div><div class="carga-wrap" id="cw-A_p2_1"></div><span class="sreps">× 6–10</span><span class="srest">· 2–3 min</span></div>
-    <div class="srow" id="sr-A_p2_2"><div class="scirc" onclick="toggleDone('A_p2_2')">2</div><div class="carga-wrap" id="cw-A_p2_2"></div><span class="sreps">× 6–10</span><span class="srest">· 2–3 min</span></div>
-    <div class="srow" id="sr-A_p2_3"><div class="scirc" onclick="toggleDone('A_p2_3')">3</div><div class="carga-wrap" id="cw-A_p2_3"></div><span class="sreps">× 6–10</span><span class="srest">· 2–3 min</span></div>
-    <div class="prog-box"><span class="prog-text">📈 10/10/10 → aumentar carga</span></div>
-    <a class="vlink" href="https://www.youtube.com/results?search_query=supino+reto+máquina+execução" target="_blank">▶ Ver execução no YouTube</a>
-  </div>
-</div>
-
-<!-- Crossover -->
-<div class="grupo" id="g-A_i1">
-  <div class="ghdr" onclick="toggleGrupo('A_i1','a')">
-    <div class="ginfo"><div class="gbadges"><span class="badge b-isolador">ISOLADOR</span><span class="scount">3 séries</span><span class="sdone" id="sd-A_i1">0/3</span></div><div class="gname">Crossover</div></div>
-    <span class="chev" id="chev-A_i1">▾</span>
-  </div>
-  <div class="gbody" id="body-A_i1">
-    <div class="srow" id="sr-A_i1_1"><div class="scirc" onclick="toggleDone('A_i1_1')">1</div><div class="carga-wrap" id="cw-A_i1_1"></div><span class="sreps">× 10–15</span><span class="srest">· 60–75s</span><span class="scad">1s contração · 2s volta</span></div>
-    <div class="srow" id="sr-A_i1_2"><div class="scirc" onclick="toggleDone('A_i1_2')">2</div><div class="carga-wrap" id="cw-A_i1_2"></div><span class="sreps">× 10–15</span><span class="srest">· 60–75s</span></div>
-    <div class="srow" id="sr-A_i1_3"><div class="scirc" onclick="toggleDone('A_i1_3')">3</div><div class="carga-wrap" id="cw-A_i1_3"></div><span class="sreps">× 10–15</span><span class="srest">· 60–75s</span></div>
-    <div class="prog-box"><span class="prog-text">📈 15/15/15 → aumentar carga</span></div>
-    <a class="vlink" href="https://www.youtube.com/results?search_query=crossover+peitoral+execução+correta" target="_blank">▶ Ver execução no YouTube</a>
-  </div>
-</div>
-
-<!-- Superset Elevação + Abdominal -->
-<div class="grupo" id="g-A_ss1">
-  <div class="ghdr" onclick="toggleGrupo('A_ss1','a')">
-    <div class="ginfo"><div class="gbadges"><span class="badge b-superset">SUPERSET</span><span class="scount">3 ciclos</span></div><div class="gname">Elevação Lateral + Abdominal</div></div>
-    <span class="chev" id="chev-A_ss1">▾</span>
-  </div>
-  <div class="gbody" id="body-A_ss1">
-    <div class="ss-grid">
-      <div class="ss-card"><div class="ss-letter">A</div><div class="ss-nome">Elevação Lateral em Pé</div><div class="carga-wrap" id="cw-A_ss1_a" style="margin-bottom:4px"></div><div class="ss-info">10–15 reps</div><div class="ss-cad">1s topo · descer 2–3s</div></div>
-      <div class="ss-card"><div class="ss-letter">B</div><div class="ss-nome">Abdominal no Colchão</div><div class="carga-wrap" id="cw-A_ss1_b" style="margin-bottom:4px"></div><div class="ss-info">15–20 reps</div><div class="ss-cad">1s contraindo</div></div>
-    </div>
-    <div class="ss-ciclos">🔄 3 ciclos · descanso 45–60s após cada</div>
-    <a class="vlink" href="https://www.youtube.com/results?search_query=elevação+lateral+halteres+execução" target="_blank">▶ Ver elevação lateral</a>
-  </div>
-</div>
-
-<!-- Tríceps Corda -->
-<div class="grupo" id="g-A_i2">
-  <div class="ghdr" onclick="toggleGrupo('A_i2','a')">
-    <div class="ginfo"><div class="gbadges"><span class="badge b-isolador">ISOLADOR</span><span class="scount">3 séries</span><span class="sdone" id="sd-A_i2">0/3</span></div><div class="gname">Tríceps Corda</div></div>
-    <span class="chev" id="chev-A_i2">▾</span>
-  </div>
-  <div class="gbody" id="body-A_i2">
-    <div class="srow" id="sr-A_i2_1"><div class="scirc" onclick="toggleDone('A_i2_1')">1</div><div class="carga-wrap" id="cw-A_i2_1"></div><span class="sreps">× 10–15</span><span class="srest">· 60–75s</span><span class="scad">1s embaixo · 2–3s volta</span></div>
-    <div class="srow" id="sr-A_i2_2"><div class="scirc" onclick="toggleDone('A_i2_2')">2</div><div class="carga-wrap" id="cw-A_i2_2"></div><span class="sreps">× 10–15</span><span class="srest">· 60–75s</span></div>
-    <div class="srow" id="sr-A_i2_3"><div class="scirc" onclick="toggleDone('A_i2_3')">3</div><div class="carga-wrap" id="cw-A_i2_3"></div><span class="sreps">× 10–15</span><span class="srest">· 60–75s</span></div>
-    <div class="prog-box"><span class="prog-text">📈 15/15/15 → aumentar carga</span></div>
-    <a class="vlink" href="https://www.youtube.com/results?search_query=tríceps+corda+polia+execução" target="_blank">▶ Ver execução no YouTube</a>
-  </div>
-</div>
-
-<!-- Tríceps Francês -->
-<div class="grupo" id="g-A_i3">
-  <div class="ghdr" onclick="toggleGrupo('A_i3','a')">
-    <div class="ginfo"><div class="gbadges"><span class="badge b-isolador">ISOLADOR</span><span class="scount">1–2 séries</span></div><div class="gname">Tríceps Francês</div></div>
-    <span class="chev" id="chev-A_i3">▾</span>
-  </div>
-  <div class="gbody" id="body-A_i3">
-    <div class="srow" id="sr-A_i3_1"><div class="scirc" onclick="toggleDone('A_i3_1')">1</div><div class="carga-wrap" id="cw-A_i3_1"></div><span class="sreps">× 10–15</span><span class="srest">· 60s</span></div>
-    <div class="srow" id="sr-A_i3_2"><div class="scirc" onclick="toggleDone('A_i3_2')">2</div><div class="carga-wrap" id="cw-A_i3_2"></div><span class="sreps">× 10–15</span><span class="srest">· 60s</span></div>
-    <div class="abox orange" style="margin-top:6px">2 séries se recuperado · 1 se fadigado</div>
-    <a class="vlink" href="https://www.youtube.com/results?search_query=tríceps+francês+halter+execução" target="_blank">▶ Ver execução no YouTube</a>
-  </div>
-</div>
-
-<!-- Panturrilha Sentada -->
-<div class="grupo" id="g-A_p3">
-  <div class="ghdr" onclick="toggleGrupo('A_p3','a')">
-    <div class="ginfo"><div class="gbadges"><span class="badge b-principal">PRINCIPAL</span><span class="scount">4 séries</span><span class="sdone" id="sd-A_p3">0/4</span></div><div class="gname">Panturrilha Sentada</div></div>
-    <span class="chev" id="chev-A_p3">▾</span>
-  </div>
-  <div class="gbody" id="body-A_p3">
-    <div class="srow" id="sr-A_p3_1"><div class="scirc" onclick="toggleDone('A_p3_1')">1</div><div class="carga-wrap" id="cw-A_p3_1"></div><span class="sreps">× 12–20</span><span class="srest">· 45–60s</span><span class="scad">1s topo · 2–3s descer</span></div>
-    <div class="srow" id="sr-A_p3_2"><div class="scirc" onclick="toggleDone('A_p3_2')">2</div><div class="carga-wrap" id="cw-A_p3_2"></div><span class="sreps">× 12–20</span><span class="srest">· 45–60s</span></div>
-    <div class="srow" id="sr-A_p3_3"><div class="scirc" onclick="toggleDone('A_p3_3')">3</div><div class="carga-wrap" id="cw-A_p3_3"></div><span class="sreps">× 12–20</span><span class="srest">· 45–60s</span></div>
-    <div class="srow" id="sr-A_p3_4"><div class="scirc" onclick="toggleDone('A_p3_4')">4</div><div class="carga-wrap" id="cw-A_p3_4"></div><span class="sreps">× 12–20</span><span class="srest">· 45–60s</span></div>
-    <div class="prog-box"><span class="prog-text">📈 20/20/20/20 → aumentar carga</span></div>
-    <a class="vlink" href="https://www.youtube.com/results?search_query=panturrilha+sentada+máquina+execução" target="_blank">▶ Ver execução no YouTube</a>
-  </div>
-</div>
-
-<div class="cardio-card"><div class="cardio-emoji">🚴</div><div><div class="cardio-title">Cardio — Bike</div><div class="cardio-info">15–20 min · Leve a moderada</div></div></div>
-<div class="rules"><div class="rules-title">REGRA DE PROGRESSÃO</div><div class="rule-row"><span class="rule-ex">10/10/10/10</span><span class="rule-ac">→ aumentar carga</span></div><div class="rule-row"><span class="rule-ex">10/9/8/7</span><span class="rule-ac">→ manter carga</span></div><div class="rule-row"><span class="rule-ex">6/5/5/4</span><span class="rule-ac">→ carga alta demais</span></div><div class="rule-note">RIR 1–3 · Isoladores podem chegar perto da falha</div></div>
-<div class="deload"><div class="deload-title">⚡ DELOAD — a cada 5–7 semanas</div><div class="deload-text">Carga caindo · Sono pior · Dores articulares · Falta de motivação</div></div>
-<div class="btn-row"><button class="btn" onclick="resetDone()">↺ Resetar sessão</button><button class="btn" onclick="resetCargas()">↺ Restaurar cargas</button></div>
-</div>
-
-<!-- ══════════════ TREINO B ══════════════ -->
 <div class="page" id="page-B">
-<div class="t-title" style="color:var(--green)">TREINO B</div>
-<div class="t-foco">Posterior · Glúteo · Core</div>
-<div class="abox green">✅ Baixo risco para os joelhos — Stiff e Hip Thrust não sobrecarregam o tendão patelar</div>
-
-<div class="grupo" id="g-B_p1">
-  <div class="ghdr" onclick="toggleGrupo('B_p1','a')">
-    <div class="ginfo"><div class="gbadges"><span class="badge b-principal">PRINCIPAL</span><span class="scount">4 séries</span><span class="sdone" id="sd-B_p1">0/4</span></div><div class="gname">Stiff no Smith</div></div>
-    <span class="chev" id="chev-B_p1">▾</span>
-  </div>
-  <div class="gbody" id="body-B_p1">
-    <div class="srow" id="sr-B_p1_1"><div class="scirc" onclick="toggleDone('B_p1_1')">1</div><div class="carga-wrap" id="cw-B_p1_1"></div><span class="sreps">× 6–10</span><span class="srest">· 3 min</span><span class="scad">Descer 2–3s · firme</span></div>
-    <div class="srow" id="sr-B_p1_2"><div class="scirc" onclick="toggleDone('B_p1_2')">2</div><div class="carga-wrap" id="cw-B_p1_2"></div><span class="sreps">× 6–10</span><span class="srest">· 3 min</span></div>
-    <div class="srow" id="sr-B_p1_3"><div class="scirc" onclick="toggleDone('B_p1_3')">3</div><div class="carga-wrap" id="cw-B_p1_3"></div><span class="sreps">× 6–10</span><span class="srest">· 3 min</span></div>
-    <div class="srow" id="sr-B_p1_4"><div class="scirc" onclick="toggleDone('B_p1_4')">4</div><div class="carga-wrap" id="cw-B_p1_4"></div><span class="sreps">× 6–10</span><span class="srest">· 3 min</span></div>
-    <div class="abox orange">Se sentir lombar > posterior: reduzir para 3 séries</div>
-    <div class="prog-box"><span class="prog-text">📈 10/10/10/10 → aumentar carga</span></div>
-    <a class="vlink" href="https://www.youtube.com/results?search_query=stiff+deadlift+romeno+execução+posterior" target="_blank">▶ Ver execução no YouTube</a>
-  </div>
+<div class="tt" style="color:var(--g)">TREINO B</div>
+<div class="tf">Posterior de Coxa - Gluteo - Core</div>
+<div class="ab gn">Baixo risco para os joelhos - protocolo original completo</div>
+<div class="gp" id="g-Baq1"><div class="gh" onclick="tog('Baq1','a')"><div class="gi"><div class="gb2"><span class="bge baq">AQUECIMENTO</span></div><div class="gn2">Aquecimento - Stiff no Smith</div></div><span class="chv" id="ch-Baq1">&#9660;</span></div><div class="gbdy" id="b-Baq1"><div class="sr" id="sr-Baq1a"><div class="sc2" onclick="td('Baq1a',this)">1</div><div class="cw" id="cw-Baq1a"></div><span class="rp">&#215; 8</span><span class="rs">&#183; 40-60s</span><span class="rc">15/15 kg</span></div>
+<div class="sr" id="sr-Baq1b"><div class="sc2" onclick="td('Baq1b',this)">2</div><div class="cw" id="cw-Baq1b"></div><span class="rp">&#215; 4-5</span><span class="rs">&#183; 60-75s</span><span class="rc">22,5/22,5 kg</span></div>
+</div></div>
+<div class="gp" id="g-Bp1"><div class="gh" onclick="tog('Bp1','a')"><div class="gi"><div class="gb2"><span class="bge bpr">PRINCIPAL</span><span class="sc">4 s&#233;ries</span><span class="sd" id="sd-Bp1">0/4</span></div><div class="gn2">Stiff no Smith</div></div><span class="chv" id="ch-Bp1">&#9660;</span></div><div class="gbdy" id="b-Bp1"><div class="sr" id="sr-Bp1a"><div class="sc2" onclick="td('Bp1a',this)">1</div><div class="cw" id="cw-Bp1a"></div><span class="rp">&#215; 6-10</span><span class="rs">&#183; 3 min</span><span class="rc">Descer 2-3s firme</span></div>
+<div class="sr" id="sr-Bp1b"><div class="sc2" onclick="td('Bp1b',this)">2</div><div class="cw" id="cw-Bp1b"></div><span class="rp">&#215; 6-10</span><span class="rs">&#183; 3 min</span></div>
+<div class="sr" id="sr-Bp1c"><div class="sc2" onclick="td('Bp1c',this)">3</div><div class="cw" id="cw-Bp1c"></div><span class="rp">&#215; 6-10</span><span class="rs">&#183; 3 min</span></div>
+<div class="sr" id="sr-Bp1d"><div class="sc2" onclick="td('Bp1d',this)">4</div><div class="cw" id="cw-Bp1d"></div><span class="rp">&#215; 6-10</span><span class="rs">&#183; 3 min</span></div>
+<div class="obs">Se sentir lombar mais que posterior: reduzir para 3 series</div>
+<div class="pb"><span class="pt">&#128200; 10/10/10/10 coluna estavel aumentar</span></div>
+<a class="vl" href="https://www.youtube.com/results?search_query=stiff+romeno+execucao" target="_blank">&#9654; Ver execu&#231;&#227;o</a>
+</div></div>
+<div class="gp" id="g-Baq2"><div class="gh" onclick="tog('Baq2','a')"><div class="gi"><div class="gb2"><span class="bge baq">AQUECIMENTO</span></div><div class="gn2">Aquecimento - Mesa Flexora</div></div><span class="chv" id="ch-Baq2">&#9660;</span></div><div class="gbdy" id="b-Baq2"><div class="sr" id="sr-Baq2a"><div class="sc2" onclick="td('Baq2a',this)">1</div><div class="cw" id="cw-Baq2a"></div><span class="rp">&#215; 10-12</span><span class="rs">&#183; 30-40s</span><span class="rc">20 kg</span></div>
+<div class="sr" id="sr-Baq2b"><div class="sc2" onclick="td('Baq2b',this)">2</div><div class="cw" id="cw-Baq2b"></div><span class="rp">&#215; 6-8</span><span class="rs">&#183; 40-60s</span><span class="rc">30 kg</span></div>
+</div></div>
+<div class="gp" id="g-Bp2"><div class="gh" onclick="tog('Bp2','a')"><div class="gi"><div class="gb2"><span class="bge bpr">PRINCIPAL</span><span class="sc">3 s&#233;ries</span><span class="sd" id="sd-Bp2">0/3</span></div><div class="gn2">Mesa Flexora</div></div><span class="chv" id="ch-Bp2">&#9660;</span></div><div class="gbdy" id="b-Bp2"><div class="sr" id="sr-Bp2a"><div class="sc2" onclick="td('Bp2a',this)">1</div><div class="cw" id="cw-Bp2a"></div><span class="rp">&#215; 6-10</span><span class="rs">&#183; 2 min</span><span class="rc">1s contraindo 2s volta</span></div>
+<div class="sr" id="sr-Bp2b"><div class="sc2" onclick="td('Bp2b',this)">2</div><div class="cw" id="cw-Bp2b"></div><span class="rp">&#215; 6-10</span><span class="rs">&#183; 2 min</span></div>
+<div class="sr" id="sr-Bp2c"><div class="sc2" onclick="td('Bp2c',this)">3</div><div class="cw" id="cw-Bp2c"></div><span class="rp">&#215; 6-10</span><span class="rs">&#183; 2 min</span></div>
+<div class="pb"><span class="pt">&#128200; 10/10/10 boa contracao aumentar</span></div>
+<a class="vl" href="https://www.youtube.com/results?search_query=mesa+flexora+execucao" target="_blank">&#9654; Ver execu&#231;&#227;o</a>
+</div></div>
+<div class="gp" id="g-Baq3"><div class="gh" onclick="tog('Baq3','a')"><div class="gi"><div class="gb2"><span class="bge baq">AQUECIMENTO</span></div><div class="gn2">Aquecimento - Hip Thrust</div></div><span class="chv" id="ch-Baq3">&#9660;</span></div><div class="gbdy" id="b-Baq3"><div class="sr" id="sr-Baq3a"><div class="sc2" onclick="td('Baq3a',this)">1</div><div class="cw" id="cw-Baq3a"></div><span class="rp">&#215; 10</span><span class="rs">&#183; 30-40s</span><span class="rc">Leve</span></div>
+<div class="sr" id="sr-Baq3b"><div class="sc2" onclick="td('Baq3b',this)">2</div><div class="cw" id="cw-Baq3b"></div><span class="rp">&#215; 5-6</span><span class="rs">&#183; 40-60s</span><span class="rc">Moderada</span></div>
+</div></div>
+<div class="gp" id="g-Bp3"><div class="gh" onclick="tog('Bp3','a')"><div class="gi"><div class="gb2"><span class="bge bpr">PRINCIPAL</span><span class="sc">4 s&#233;ries</span><span class="sd" id="sd-Bp3">0/4</span></div><div class="gn2">Hip Thrust (maquina barra ou Smith)</div></div><span class="chv" id="ch-Bp3">&#9660;</span></div><div class="gbdy" id="b-Bp3"><div class="sr" id="sr-Bp3a"><div class="sc2" onclick="td('Bp3a',this)">1</div><div class="cw" id="cw-Bp3a"></div><span class="rp">&#215; 8-12</span><span class="rs">&#183; 2-3 min</span><span class="rc">1s topo descer 2s</span></div>
+<div class="sr" id="sr-Bp3b"><div class="sc2" onclick="td('Bp3b',this)">2</div><div class="cw" id="cw-Bp3b"></div><span class="rp">&#215; 8-12</span><span class="rs">&#183; 2-3 min</span></div>
+<div class="sr" id="sr-Bp3c"><div class="sc2" onclick="td('Bp3c',this)">3</div><div class="cw" id="cw-Bp3c"></div><span class="rp">&#215; 8-12</span><span class="rs">&#183; 2-3 min</span></div>
+<div class="sr" id="sr-Bp3d"><div class="sc2" onclick="td('Bp3d',this)">4</div><div class="cw" id="cw-Bp3d"></div><span class="rp">&#215; 8-12</span><span class="rs">&#183; 2-3 min</span></div>
+<div class="pb"><span class="pt">&#128200; 12/12/12/12 pausa real no topo aumentar</span></div>
+<a class="vl" href="https://www.youtube.com/results?search_query=hip+thrust+execucao+gluteo" target="_blank">&#9654; Ver execu&#231;&#227;o</a>
+</div></div>
+<div class="gp" id="g-Bi1"><div class="gh" onclick="tog('Bi1','a')"><div class="gi"><div class="gb2"><span class="bge bis">ISOLADOR</span><span class="sc">2 s&#233;ries</span><span class="sd" id="sd-Bi1">0/2</span></div><div class="gn2">Cadeira Flexora</div></div><span class="chv" id="ch-Bi1">&#9660;</span></div><div class="gbdy" id="b-Bi1"><div class="sr" id="sr-Bi1a"><div class="sc2" onclick="td('Bi1a',this)">1</div><div class="cw" id="cw-Bi1a"></div><span class="rp">&#215; 10-15</span><span class="rs">&#183; 60-75s</span><span class="rc">1s contraindo 2-3s volta</span></div>
+<div class="sr" id="sr-Bi1b"><div class="sc2" onclick="td('Bi1b',this)">2</div><div class="cw" id="cw-Bi1b"></div><span class="rp">&#215; 10-15</span><span class="rs">&#183; 60-75s</span></div>
+<div class="pb"><span class="pt">&#128200; 15/15 boa contracao aumentar</span></div>
+<a class="vl" href="https://www.youtube.com/results?search_query=cadeira+flexora+execucao" target="_blank">&#9654; Ver execu&#231;&#227;o</a>
+</div></div>
+<div class="gp" id="g-Bi2"><div class="gh" onclick="tog('Bi2','a')"><div class="gi"><div class="gb2"><span class="bge bis">ISOLADOR</span><span class="sc">3 s&#233;ries</span><span class="sd" id="sd-Bi2">0/3</span></div><div class="gn2">Abducao de Quadril</div></div><span class="chv" id="ch-Bi2">&#9660;</span></div><div class="gbdy" id="b-Bi2"><div class="sr" id="sr-Bi2a"><div class="sc2" onclick="td('Bi2a',this)">1</div><div class="cw" id="cw-Bi2a"></div><span class="rp">&#215; 12-15</span><span class="rs">&#183; 45-60s</span><span class="rc">1s pico 2s volta</span></div>
+<div class="sr" id="sr-Bi2b"><div class="sc2" onclick="td('Bi2b',this)">2</div><div class="cw" id="cw-Bi2b"></div><span class="rp">&#215; 12-15</span><span class="rs">&#183; 45-60s</span></div>
+<div class="sr" id="sr-Bi2c"><div class="sc2" onclick="td('Bi2c',this)">3</div><div class="cw" id="cw-Bi2c"></div><span class="rp">&#215; 12-15</span><span class="rs">&#183; 45-60s</span></div>
+<div class="ab gn">Nao reduzir - estabiliza ambos os joelhos (gluteo medio)</div>
+<div class="pb"><span class="pt">&#128200; 15/15/15 sem impulso aumentar</span></div>
+<a class="vl" href="https://www.youtube.com/results?search_query=abducao+quadril+gluteo+medio" target="_blank">&#9654; Ver execu&#231;&#227;o</a>
+</div></div>
+<div class="gp" id="g-Bco1"><div class="gh" onclick="tog('Bco1','a')"><div class="gi"><div class="gb2"><span class="bge bco">CORE</span><span class="sc">3 s&#233;ries</span><span class="sd" id="sd-Bco1">0/3</span></div><div class="gn2">Prancha</div></div><span class="chv" id="ch-Bco1">&#9660;</span></div><div class="gbdy" id="b-Bco1"><div class="sr" id="sr-Bco11"><div class="sc2" onclick="td('Bco11',this)">1</div><span style="color:#E8F5E8;font-size:13px;font-weight:700;margin-left:4px">Peso corporal</span><span class="rp" style="margin-left:8px">&#215; 30&#8211;45s</span><span class="rs">&#183; 45&#8211;60s</span><span class="rc">Abd&#244;men+gl&#250;teos</span></div>
+<div class="sr" id="sr-Bco12"><div class="sc2" onclick="td('Bco12',this)">2</div><span style="color:#E8F5E8;font-size:13px;font-weight:700;margin-left:4px">Peso corporal</span><span class="rp" style="margin-left:8px">&#215; 30&#8211;45s</span><span class="rs">&#183; 45&#8211;60s</span><span class="rc">Abd&#244;men+gl&#250;teos</span></div>
+<div class="sr" id="sr-Bco13"><div class="sc2" onclick="td('Bco13',this)">3</div><span style="color:#E8F5E8;font-size:13px;font-weight:700;margin-left:4px">Peso corporal</span><span class="rp" style="margin-left:8px">&#215; 30&#8211;45s</span><span class="rs">&#183; 45&#8211;60s</span><span class="rc">Abd&#244;men+gl&#250;teos</span></div>
+<div class="pb"><span class="pt">&#128200; 45/45/45s &#8594; variacao mais dificil ou carga</span></div></div></div>
+<div class="cc"><div class="ce">&#128693;</div><div><div class="ct">Cardio &#8212; Bike</div><div class="ci3">10-15 min &#183; Leve a moderada</div></div></div>
+<div class="rb"><div class="rt">REGRA DE PROGRESSAO</div><div class="rr"><span class="rx">10/10/10/10</span><span class="ra">&#8594; aumentar carga</span></div><div class="rr"><span class="rx">10/9/8/7</span><span class="ra">&#8594; manter carga</span></div><div class="rr"><span class="rx">6/5/5/4</span><span class="ra">&#8594; carga alta demais</span></div><div class="rn">RIR 1&#8211;3 &#183; Isoladores podem chegar perto da falha</div></div><div class="dl"><div class="dt">DELOAD &#8212; a cada 5&#8211;7 semanas</div><div class="dd">Carga caindo &#183; Sono pior &#183; Dores articulares &#183; Motivacao baixa</div></div><div class="btr"><button class="btn" onclick="resetDone()">Resetar sessao</button><button class="btn" onclick="resetCargas()">Restaurar cargas</button></div>
 </div>
-
-<div class="grupo" id="g-B_p2">
-  <div class="ghdr" onclick="toggleGrupo('B_p2','a')">
-    <div class="ginfo"><div class="gbadges"><span class="badge b-principal">PRINCIPAL</span><span class="scount">3 séries</span><span class="sdone" id="sd-B_p2">0/3</span></div><div class="gname">Mesa Flexora</div></div>
-    <span class="chev" id="chev-B_p2">▾</span>
-  </div>
-  <div class="gbody" id="body-B_p2">
-    <div class="srow" id="sr-B_p2_1"><div class="scirc" onclick="toggleDone('B_p2_1')">1</div><div class="carga-wrap" id="cw-B_p2_1"></div><span class="sreps">× 6–10</span><span class="srest">· 2 min</span><span class="scad">1s contraindo · 2s volta</span></div>
-    <div class="srow" id="sr-B_p2_2"><div class="scirc" onclick="toggleDone('B_p2_2')">2</div><div class="carga-wrap" id="cw-B_p2_2"></div><span class="sreps">× 6–10</span><span class="srest">· 2 min</span></div>
-    <div class="srow" id="sr-B_p2_3"><div class="scirc" onclick="toggleDone('B_p2_3')">3</div><div class="carga-wrap" id="cw-B_p2_3"></div><span class="sreps">× 6–10</span><span class="srest">· 2 min</span></div>
-    <div class="prog-box"><span class="prog-text">📈 10/10/10 → aumentar carga</span></div>
-    <a class="vlink" href="https://www.youtube.com/results?search_query=mesa+flexora+execução+posterior+coxa" target="_blank">▶ Ver execução no YouTube</a>
-  </div>
-</div>
-
-<div class="grupo" id="g-B_p3">
-  <div class="ghdr" onclick="toggleGrupo('B_p3','a')">
-    <div class="ginfo"><div class="gbadges"><span class="badge b-principal">PRINCIPAL</span><span class="scount">4 séries</span><span class="sdone" id="sd-B_p3">0/4</span></div><div class="gname">Hip Thrust</div></div>
-    <span class="chev" id="chev-B_p3">▾</span>
-  </div>
-  <div class="gbody" id="body-B_p3">
-    <div class="srow" id="sr-B_p3_1"><div class="scirc" onclick="toggleDone('B_p3_1')">1</div><div class="carga-wrap" id="cw-B_p3_1"></div><span class="sreps">× 8–12</span><span class="srest">· 2–3 min</span><span class="scad">1s topo · 2s descer</span></div>
-    <div class="srow" id="sr-B_p3_2"><div class="scirc" onclick="toggleDone('B_p3_2')">2</div><div class="carga-wrap" id="cw-B_p3_2"></div><span class="sreps">× 8–12</span><span class="srest">· 2–3 min</span></div>
-    <div class="srow" id="sr-B_p3_3"><div class="scirc" onclick="toggleDone('B_p3_3')">3</div><div class="carga-wrap" id="cw-B_p3_3"></div><span class="sreps">× 8–12</span><span class="srest">· 2–3 min</span></div>
-    <div class="srow" id="sr-B_p3_4"><div class="scirc" onclick="toggleDone('B_p3_4')">4</div><div class="carga-wrap" id="cw-B_p3_4"></div><span class="sreps">× 8–12</span><span class="srest">· 2–3 min</span></div>
-    <div class="prog-box"><span class="prog-text">📈 12/12/12/12 com pausa real → aumentar</span></div>
-    <a class="vlink" href="https://www.youtube.com/results?search_query=hip+thrust+execução+glúteo+máximo" target="_blank">▶ Ver execução no YouTube</a>
-  </div>
-</div>
-
-<div class="grupo" id="g-B_i1">
-  <div class="ghdr" onclick="toggleGrupo('B_i1','a')">
-    <div class="ginfo"><div class="gbadges"><span class="badge b-isolador">ISOLADOR</span><span class="scount">3 séries</span><span class="sdone" id="sd-B_i1">0/3</span></div><div class="gname">Abdução de Quadril</div></div>
-    <span class="chev" id="chev-B_i1">▾</span>
-  </div>
-  <div class="gbody" id="body-B_i1">
-    <div class="srow" id="sr-B_i1_1"><div class="scirc" onclick="toggleDone('B_i1_1')">1</div><div class="carga-wrap" id="cw-B_i1_1"></div><span class="sreps">× 12–15</span><span class="srest">· 45–60s</span><span class="scad">1s pico · 2s volta</span></div>
-    <div class="srow" id="sr-B_i1_2"><div class="scirc" onclick="toggleDone('B_i1_2')">2</div><div class="carga-wrap" id="cw-B_i1_2"></div><span class="sreps">× 12–15</span><span class="srest">· 45–60s</span></div>
-    <div class="srow" id="sr-B_i1_3"><div class="scirc" onclick="toggleDone('B_i1_3')">3</div><div class="carga-wrap" id="cw-B_i1_3"></div><span class="sreps">× 12–15</span><span class="srest">· 45–60s</span></div>
-    <div class="abox green">✅ Não reduzir — fortalece glúteo médio e estabiliza ambos os joelhos</div>
-    <a class="vlink" href="https://www.youtube.com/results?search_query=abdução+quadril+máquina+glúteo+médio" target="_blank">▶ Ver execução no YouTube</a>
-  </div>
-</div>
-
-<div class="cardio-card"><div class="cardio-emoji">🚴</div><div><div class="cardio-title">Cardio — Bike</div><div class="cardio-info">10–15 min · Leve a moderada</div></div></div>
-<div class="btn-row"><button class="btn" onclick="resetDone()">↺ Resetar sessão</button><button class="btn" onclick="resetCargas()">↺ Restaurar cargas</button></div>
-</div>
-
-<!-- ══════════════ TREINO C ══════════════ -->
 <div class="page" id="page-C">
-<div class="t-title" style="color:var(--green)">TREINO C</div>
-<div class="t-foco">Costas · Deltoide Posterior · Bíceps</div>
-<div class="abox green">✅ Sem restrições — protocolo original integral</div>
-
-<div class="grupo" id="g-C_p1">
-  <div class="ghdr" onclick="toggleGrupo('C_p1','a')">
-    <div class="ginfo"><div class="gbadges"><span class="badge b-principal">PRINCIPAL</span><span class="scount">4 séries</span><span class="sdone" id="sd-C_p1">0/4</span></div><div class="gname">Puxador Frontal</div></div>
-    <span class="chev" id="chev-C_p1">▾</span>
-  </div>
-  <div class="gbody" id="body-C_p1">
-    <div class="srow" id="sr-C_p1_1"><div class="scirc" onclick="toggleDone('C_p1_1')">1</div><div class="carga-wrap" id="cw-C_p1_1"></div><span class="sreps">× 6–10</span><span class="srest">· 2–3 min</span><span class="scad">Puxar · 2s volta</span></div>
-    <div class="srow" id="sr-C_p1_2"><div class="scirc" onclick="toggleDone('C_p1_2')">2</div><div class="carga-wrap" id="cw-C_p1_2"></div><span class="sreps">× 6–10</span><span class="srest">· 2–3 min</span></div>
-    <div class="srow" id="sr-C_p1_3"><div class="scirc" onclick="toggleDone('C_p1_3')">3</div><div class="carga-wrap" id="cw-C_p1_3"></div><span class="sreps">× 6–10</span><span class="srest">· 2–3 min</span></div>
-    <div class="srow" id="sr-C_p1_4"><div class="scirc" onclick="toggleDone('C_p1_4')">4</div><div class="carga-wrap" id="cw-C_p1_4"></div><span class="sreps">× 6–10</span><span class="srest">· 2–3 min</span></div>
-    <div class="prog-box"><span class="prog-text">📈 10/10/10/10 sem roubar lombar → aumentar</span></div>
-    <a class="vlink" href="https://www.youtube.com/results?search_query=puxador+frontal+latíssimo+execução" target="_blank">▶ Ver execução no YouTube</a>
-  </div>
+<div class="tt" style="color:var(--g)">TREINO C</div>
+<div class="tf">Costas - Deltoide Posterior - Biceps</div>
+<div class="ab gn">Sem restricoes - protocolo original completo</div>
+<div class="gp" id="g-Caq1"><div class="gh" onclick="tog('Caq1','a')"><div class="gi"><div class="gb2"><span class="bge baq">AQUECIMENTO</span></div><div class="gn2">Aquecimento - Puxador Frontal</div></div><span class="chv" id="ch-Caq1">&#9660;</span></div><div class="gbdy" id="b-Caq1"><div class="sr" id="sr-Caq1a"><div class="sc2" onclick="td('Caq1a',this)">1</div><div class="cw" id="cw-Caq1a"></div><span class="rp">&#215; 10-12</span><span class="rs">&#183; 30-40s</span><span class="rc">24-25 kg</span></div>
+<div class="sr" id="sr-Caq1b"><div class="sc2" onclick="td('Caq1b',this)">2</div><div class="cw" id="cw-Caq1b"></div><span class="rp">&#215; 6-8</span><span class="rs">&#183; 40-60s</span><span class="rc">36-37 kg</span></div>
+<div class="sr" id="sr-Caq1c"><div class="sc2" onclick="td('Caq1c',this)">3</div><div class="cw" id="cw-Caq1c"></div><span class="rp">&#215; 3-5</span><span class="rs">&#183; 60-90s</span><span class="rc">45-46 kg</span></div>
+</div></div>
+<div class="gp" id="g-Cp1"><div class="gh" onclick="tog('Cp1','a')"><div class="gi"><div class="gb2"><span class="bge bpr">PRINCIPAL</span><span class="sc">4 s&#233;ries</span><span class="sd" id="sd-Cp1">0/4</span></div><div class="gn2">Puxador Frontal</div></div><span class="chv" id="ch-Cp1">&#9660;</span></div><div class="gbdy" id="b-Cp1"><div class="sr" id="sr-Cp1a"><div class="sc2" onclick="td('Cp1a',this)">1</div><div class="cw" id="cw-Cp1a"></div><span class="rp">&#215; 6-10</span><span class="rs">&#183; 2-3 min</span><span class="rc">Puxar ctrl 2s volta</span></div>
+<div class="sr" id="sr-Cp1b"><div class="sc2" onclick="td('Cp1b',this)">2</div><div class="cw" id="cw-Cp1b"></div><span class="rp">&#215; 6-10</span><span class="rs">&#183; 2-3 min</span></div>
+<div class="sr" id="sr-Cp1c"><div class="sc2" onclick="td('Cp1c',this)">3</div><div class="cw" id="cw-Cp1c"></div><span class="rp">&#215; 6-10</span><span class="rs">&#183; 2-3 min</span></div>
+<div class="sr" id="sr-Cp1d"><div class="sc2" onclick="td('Cp1d',this)">4</div><div class="cw" id="cw-Cp1d"></div><span class="rp">&#215; 6-10</span><span class="rs">&#183; 2-3 min</span></div>
+<div class="pb"><span class="pt">&#128200; 10/10/10/10 sem roubar lombar aumentar</span></div>
+<a class="vl" href="https://www.youtube.com/results?search_query=puxador+frontal+latissimo+execucao" target="_blank">&#9654; Ver execu&#231;&#227;o</a>
+</div></div>
+<div class="gp" id="g-Caq2"><div class="gh" onclick="tog('Caq2','a')"><div class="gi"><div class="gb2"><span class="bge baq">AQUECIMENTO</span></div><div class="gn2">Aquecimento - Remada Maquina Neutra</div></div><span class="chv" id="ch-Caq2">&#9660;</span></div><div class="gbdy" id="b-Caq2"><div class="sr" id="sr-Caq2a"><div class="sc2" onclick="td('Caq2a',this)">1</div><div class="cw" id="cw-Caq2a"></div><span class="rp">&#215; 6-8</span><span class="rs">&#183; 40-60s</span><span class="rc">Carga moderada</span></div>
+</div></div>
+<div class="gp" id="g-Cp2"><div class="gh" onclick="tog('Cp2','a')"><div class="gi"><div class="gb2"><span class="bge bpr">PRINCIPAL</span><span class="sc">4 s&#233;ries</span><span class="sd" id="sd-Cp2">0/4</span></div><div class="gn2">Remada Maquina Neutra</div></div><span class="chv" id="ch-Cp2">&#9660;</span></div><div class="gbdy" id="b-Cp2"><div class="sr" id="sr-Cp2a"><div class="sc2" onclick="td('Cp2a',this)">1</div><div class="cw" id="cw-Cp2a"></div><span class="rp">&#215; 6-10</span><span class="rs">&#183; 3 min</span><span class="rc">1s junto 2s volta</span></div>
+<div class="sr" id="sr-Cp2b"><div class="sc2" onclick="td('Cp2b',this)">2</div><div class="cw" id="cw-Cp2b"></div><span class="rp">&#215; 6-10</span><span class="rs">&#183; 3 min</span></div>
+<div class="sr" id="sr-Cp2c"><div class="sc2" onclick="td('Cp2c',this)">3</div><div class="cw" id="cw-Cp2c"></div><span class="rp">&#215; 6-10</span><span class="rs">&#183; 3 min</span></div>
+<div class="sr" id="sr-Cp2d"><div class="sc2" onclick="td('Cp2d',this)">4</div><div class="cw" id="cw-Cp2d"></div><span class="rp">&#215; 6-10</span><span class="rs">&#183; 3 min</span></div>
+<div class="pb"><span class="pt">&#128200; 10/10/10/10 pausa na contracao aumentar</span></div>
+<a class="vl" href="https://www.youtube.com/results?search_query=remada+maquina+neutra+costas" target="_blank">&#9654; Ver execu&#231;&#227;o</a>
+</div></div>
+<div class="gp" id="g-Cp3"><div class="gh" onclick="tog('Cp3','a')"><div class="gi"><div class="gb2"><span class="bge bpr">PRINCIPAL</span><span class="sc">3 s&#233;ries</span><span class="sd" id="sd-Cp3">0/3</span></div><div class="gn2">Remada Maquina Aberta ou Smith</div></div><span class="chv" id="ch-Cp3">&#9660;</span></div><div class="gbdy" id="b-Cp3"><div class="sr" id="sr-Cp3a"><div class="sc2" onclick="td('Cp3a',this)">1</div><div class="cw" id="cw-Cp3a"></div><span class="rp">&#215; 8-12</span><span class="rs">&#183; 2 min</span><span class="rc">Puxar ctrl 2s volta</span></div>
+<div class="sr" id="sr-Cp3b"><div class="sc2" onclick="td('Cp3b',this)">2</div><div class="cw" id="cw-Cp3b"></div><span class="rp">&#215; 8-12</span><span class="rs">&#183; 2 min</span></div>
+<div class="sr" id="sr-Cp3c"><div class="sc2" onclick="td('Cp3c',this)">3</div><div class="cw" id="cw-Cp3c"></div><span class="rp">&#215; 8-12</span><span class="rs">&#183; 2 min</span></div>
+<div class="pb"><span class="pt">&#128200; 12/12/12 boa amplitude aumentar</span></div>
+<a class="vl" href="https://www.youtube.com/results?search_query=remada+aberta+costas+execucao" target="_blank">&#9654; Ver execu&#231;&#227;o</a>
+</div></div>
+<div class="gp" id="g-Css1"><div class="gh" onclick="tog('Css1','a')"><div class="gi"><div class="gb2"><span class="bge bss">SUPERSET</span><span class="sc">3 ciclos</span></div><div class="gn2">Crucifixo Inverso + Rosca Direta</div></div><span class="chv" id="ch-Css1">&#9660;</span></div><div class="gbdy" id="b-Css1"><div class="ssG"><div class="ssC"><div class="ssL">A</div><div class="ssN">Crucifixo Inverso (banco inclinado)</div><div class="ssW" id="cw-Css1a"></div><div class="ssI">10-15 reps</div><div class="ssK">1s atras 2-3s volta</div></div><div class="ssC"><div class="ssL">B</div><div class="ssN">Rosca Direta (barra W)</div><div class="ssW" id="cw-Css1b"></div><div class="ssI">8-10 reps</div><div class="ssK">Subir ctrl 2-3s descer</div></div></div><div class="ssCy">&#128260; 3 ciclos &#183; descanso 45-60s</div><div class="pb"><span class="pt">&#128200; Crucifixo: 15/15/15 aumentar. Rosca: 10/10/10 sem balancar aumentar</span></div>
+<a class="vl" href="https://www.youtube.com/results?search_query=crucifixo+inverso+banco+inclinado+execucao" target="_blank">&#9654; Ver execu&#231;&#227;o</a>
+</div></div>
+<div class="gp" id="g-Ci1"><div class="gh" onclick="tog('Ci1','a')"><div class="gi"><div class="gb2"><span class="bge bis">ISOLADOR</span><span class="sc">2 s&#233;ries</span><span class="sd" id="sd-Ci1">0/2</span></div><div class="gn2">Pulldown Unilateral</div></div><span class="chv" id="ch-Ci1">&#9660;</span></div><div class="gbdy" id="b-Ci1"><div class="sr" id="sr-Ci1a"><div class="sc2" onclick="td('Ci1a',this)">1</div><div class="cw" id="cw-Ci1a"></div><span class="rp">&#215; 10-12</span><span class="rs">&#183; 60-75s</span><span class="rc">Puxar ctrl 2s alongando</span></div>
+<div class="sr" id="sr-Ci1b"><div class="sc2" onclick="td('Ci1b',this)">2</div><div class="cw" id="cw-Ci1b"></div><span class="rp">&#215; 10-12</span><span class="rs">&#183; 60-75s</span></div>
+<div class="pb"><span class="pt">&#128200; 12/12 ambos os lados aumentar</span></div>
+<a class="vl" href="https://www.youtube.com/results?search_query=pulldown+unilateral+lat+execucao" target="_blank">&#9654; Ver execu&#231;&#227;o</a>
+</div></div>
+<div class="gp" id="g-Ci2"><div class="gh" onclick="tog('Ci2','a')"><div class="gi"><div class="gb2"><span class="bge bis">ISOLADOR</span><span class="sc">2 s&#233;ries</span><span class="sd" id="sd-Ci2">0/2</span></div><div class="gn2">Rosca Martelo</div></div><span class="chv" id="ch-Ci2">&#9660;</span></div><div class="gbdy" id="b-Ci2"><div class="sr" id="sr-Ci2a"><div class="sc2" onclick="td('Ci2a',this)">1</div><div class="cw" id="cw-Ci2a"></div><span class="rp">&#215; 10-12</span><span class="rs">&#183; 60s</span><span class="rc">Subir ctrl 2-3s descer</span></div>
+<div class="sr" id="sr-Ci2b"><div class="sc2" onclick="td('Ci2b',this)">2</div><div class="cw" id="cw-Ci2b"></div><span class="rp">&#215; 10-12</span><span class="rs">&#183; 60s</span></div>
+<div class="pb"><span class="pt">&#128200; 12/12 sem impulso aumentar</span></div>
+<a class="vl" href="https://www.youtube.com/results?search_query=rosca+martelo+halteres+execucao" target="_blank">&#9654; Ver execu&#231;&#227;o</a>
+</div></div>
+<div class="gp" id="g-Ci3"><div class="gh" onclick="tog('Ci3','a')"><div class="gi"><div class="gb2"><span class="bge bis">ISOLADOR</span><span class="sc">2 s&#233;ries</span><span class="sd" id="sd-Ci3">0/2</span></div><div class="gn2">Face Pull</div></div><span class="chv" id="ch-Ci3">&#9660;</span></div><div class="gbdy" id="b-Ci3"><div class="sr" id="sr-Ci3a"><div class="sc2" onclick="td('Ci3a',this)">1</div><div class="cw" id="cw-Ci3a"></div><span class="rp">&#215; 12-15</span><span class="rs">&#183; 45-60s</span><span class="rc">1s contraindo 2s volta</span></div>
+<div class="sr" id="sr-Ci3b"><div class="sc2" onclick="td('Ci3b',this)">2</div><div class="cw" id="cw-Ci3b"></div><span class="rp">&#215; 12-15</span><span class="rs">&#183; 45-60s</span></div>
+<div class="pb"><span class="pt">&#128200; 15/15 sem jogar o corpo aumentar</span></div>
+<a class="vl" href="https://www.youtube.com/results?search_query=face+pull+polia+execucao" target="_blank">&#9654; Ver execu&#231;&#227;o</a>
+</div></div>
+<div class="cc"><div class="ce">&#128693;</div><div><div class="ct">Cardio &#8212; Bike</div><div class="ci3">15-20 min &#183; Leve a moderada</div></div></div>
+<div class="rb"><div class="rt">REGRA DE PROGRESSAO</div><div class="rr"><span class="rx">10/10/10/10</span><span class="ra">&#8594; aumentar carga</span></div><div class="rr"><span class="rx">10/9/8/7</span><span class="ra">&#8594; manter carga</span></div><div class="rr"><span class="rx">6/5/5/4</span><span class="ra">&#8594; carga alta demais</span></div><div class="rn">RIR 1&#8211;3 &#183; Isoladores podem chegar perto da falha</div></div><div class="dl"><div class="dt">DELOAD &#8212; a cada 5&#8211;7 semanas</div><div class="dd">Carga caindo &#183; Sono pior &#183; Dores articulares &#183; Motivacao baixa</div></div><div class="btr"><button class="btn" onclick="resetDone()">Resetar sessao</button><button class="btn" onclick="resetCargas()">Restaurar cargas</button></div>
 </div>
-
-<div class="grupo" id="g-C_p2">
-  <div class="ghdr" onclick="toggleGrupo('C_p2','a')">
-    <div class="ginfo"><div class="gbadges"><span class="badge b-principal">PRINCIPAL</span><span class="scount">4 séries</span><span class="sdone" id="sd-C_p2">0/4</span></div><div class="gname">Remada Máquina Neutra</div></div>
-    <span class="chev" id="chev-C_p2">▾</span>
-  </div>
-  <div class="gbody" id="body-C_p2">
-    <div class="srow" id="sr-C_p2_1"><div class="scirc" onclick="toggleDone('C_p2_1')">1</div><div class="carga-wrap" id="cw-C_p2_1"></div><span class="sreps">× 6–10</span><span class="srest">· 3 min</span><span class="scad">1s junto · 2s volta</span></div>
-    <div class="srow" id="sr-C_p2_2"><div class="scirc" onclick="toggleDone('C_p2_2')">2</div><div class="carga-wrap" id="cw-C_p2_2"></div><span class="sreps">× 6–10</span><span class="srest">· 3 min</span></div>
-    <div class="srow" id="sr-C_p2_3"><div class="scirc" onclick="toggleDone('C_p2_3')">3</div><div class="carga-wrap" id="cw-C_p2_3"></div><span class="sreps">× 6–10</span><span class="srest">· 3 min</span></div>
-    <div class="srow" id="sr-C_p2_4"><div class="scirc" onclick="toggleDone('C_p2_4')">4</div><div class="carga-wrap" id="cw-C_p2_4"></div><span class="sreps">× 6–10</span><span class="srest">· 3 min</span></div>
-    <div class="prog-box"><span class="prog-text">📈 10/10/10/10 → aumentar carga</span></div>
-    <a class="vlink" href="https://www.youtube.com/results?search_query=remada+máquina+neutra+execução+costas" target="_blank">▶ Ver execução no YouTube</a>
-  </div>
-</div>
-
-<div class="grupo" id="g-C_ss1">
-  <div class="ghdr" onclick="toggleGrupo('C_ss1','a')">
-    <div class="ginfo"><div class="gbadges"><span class="badge b-superset">SUPERSET</span><span class="scount">3 ciclos</span></div><div class="gname">Crucifixo Inverso + Rosca Direta</div></div>
-    <span class="chev" id="chev-C_ss1">▾</span>
-  </div>
-  <div class="gbody" id="body-C_ss1">
-    <div class="ss-grid">
-      <div class="ss-card"><div class="ss-letter">A</div><div class="ss-nome">Crucifixo Inverso (banco inclinado)</div><div class="carga-wrap" id="cw-C_ss1_a" style="margin-bottom:4px"></div><div class="ss-info">10–15 reps</div><div class="ss-cad">1s atrás · 2–3s volta</div></div>
-      <div class="ss-card"><div class="ss-letter">B</div><div class="ss-nome">Rosca Direta (barra W)</div><div class="carga-wrap" id="cw-C_ss1_b" style="margin-bottom:4px"></div><div class="ss-info">8–10 reps</div><div class="ss-cad">Subir ctrl · 2–3s descer</div></div>
-    </div>
-    <div class="ss-ciclos">🔄 3 ciclos · descanso 45–60s após cada</div>
-    <a class="vlink" href="https://www.youtube.com/results?search_query=crucifixo+inverso+banco+inclinado+deltoide+posterior" target="_blank">▶ Ver crucifixo inverso</a>
-  </div>
-</div>
-
-<div class="grupo" id="g-C_i1">
-  <div class="ghdr" onclick="toggleGrupo('C_i1','a')">
-    <div class="ginfo"><div class="gbadges"><span class="badge b-isolador">ISOLADOR</span><span class="scount">2 séries</span><span class="sdone" id="sd-C_i1">0/2</span></div><div class="gname">Face Pull</div></div>
-    <span class="chev" id="chev-C_i1">▾</span>
-  </div>
-  <div class="gbody" id="body-C_i1">
-    <div class="srow" id="sr-C_i1_1"><div class="scirc" onclick="toggleDone('C_i1_1')">1</div><div class="carga-wrap" id="cw-C_i1_1"></div><span class="sreps">× 12–15</span><span class="srest">· 45–60s</span><span class="scad">1s contraindo · 2s volta</span></div>
-    <div class="srow" id="sr-C_i1_2"><div class="scirc" onclick="toggleDone('C_i1_2')">2</div><div class="carga-wrap" id="cw-C_i1_2"></div><span class="sreps">× 12–15</span><span class="srest">· 45–60s</span></div>
-    <div class="prog-box"><span class="prog-text">📈 15/15 → aumentar carga</span></div>
-    <a class="vlink" href="https://www.youtube.com/results?search_query=face+pull+polia+manguito+rotador+execução" target="_blank">▶ Ver execução no YouTube</a>
-  </div>
-</div>
-
-<div class="cardio-card"><div class="cardio-emoji">🚴</div><div><div class="cardio-title">Cardio — Bike</div><div class="cardio-info">15–20 min · Leve a moderada</div></div></div>
-<div class="btn-row"><button class="btn" onclick="resetDone()">↺ Resetar sessão</button><button class="btn" onclick="resetCargas()">↺ Restaurar cargas</button></div>
-</div>
-
-<!-- ══════════════ TREINO D ══════════════ -->
 <div class="page" id="page-D">
-<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:4px">
-  <div class="t-title" style="color:var(--orange)">TREINO D</div>
-  <span style="font-size:10px;font-weight:800;color:var(--orange);background:#FB923C15;border:1px solid #FB923C40;padding:2px 8px;border-radius:4px">VERSÃO CLÍNICA</span>
+<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:4px"><div class="tt" style="color:var(--o)">TREINO D</div><span style="font-size:10px;font-weight:800;color:var(--o);background:#FB923C15;border:1px solid #FB923C40;padding:2px 8px;border-radius:4px">VERSAO CLINICA</span></div>
+<div class="tf">Quadriceps - Ombro Lateral - Core - Panturrilha</div>
+<div class="ab red">JE: RUPTURA PARCIAL tendao patelar (retracao 11mm). ZERO carga bilateral de extensao. Iniciar SEMPRE com isometria.</div>
+<div class="gp od" id="g-Dr1"><div class="gh" onclick="tog('Dr1','d')"><div class="gi"><div class="gb2"><span class="bge brb">REABILITACAO</span><span class="sc">3 series</span><span class="sd" id="sd-Dr1">0/3</span></div><div class="gn2">Isometria de Quadriceps - OBRIGATORIO</div></div><span class="chv" id="ch-Dr1">v</span></div><div class="gbdy" id="b-Dr1"><div class="sr" id="sr-Dr1a"><div class="sc2" onclick="td('Dr1a',this)">1</div><span style="color:#FFE0B2;font-size:13px;font-weight:700;margin-left:4px">70% contracao</span><span class="rp" style="margin-left:8px">x 30-45s</span><span class="rs"> 2 min</span> <span class="rc">Joelho 60 nao mover</span></div>
+<div class="sr" id="sr-Dr1b"><div class="sc2" onclick="td('Dr1b',this)">2</div><span style="color:#FFE0B2;font-size:13px;font-weight:700;margin-left:4px">70% contracao</span><span class="rp" style="margin-left:8px">x 30-45s</span><span class="rs"> 2 min</span></div>
+<div class="sr" id="sr-Dr1c"><div class="sc2" onclick="td('Dr1c',this)">3</div><span style="color:#FFE0B2;font-size:13px;font-weight:700;margin-left:4px">70% contracao</span><span class="rp" style="margin-left:8px">x 30-45s</span><span class="rs"> 2 min</span></div>
+<div class="ab red">Dor maior que 4/10 em qualquer joelho - suspender e consultar medico</div>
+<div class="rf">Rio et al. 2015 - analgesia imediata</div>
+<a class="vl" href="https://www.youtube.com/results?search_query=isometria+quadriceps+tendinopatia+patelar" target="_blank">Ver protocolo</a>
+</div></div>
+<div class="gp" id="g-Daq1"><div class="gh" onclick="tog('Daq1','d')"><div class="gi"><div class="gb2"><span class="bge baq">AQUECIMENTO</span></div><div class="gn2">Aquecimento Joelho - Direito Apenas</div><div class="gal">Joelho esquerdo: ZERO carga</div></div><span class="chv" id="ch-Daq1">v</span></div><div class="gbdy" id="b-Daq1">
+<div class="sr" id="sr-Daq1a"><div class="sc2" onclick="td('Daq1a',this)">1</div><div class="cw" id="cw-Daq1a"></div><span class="rp">x 15-20</span><span class="rs"> -</span><span class="rc">Extensora leve DIREITO</span></div>
+<div class="sr" id="sr-Daq1b"><div class="sc2" onclick="td('Daq1b',this)">2</div><div class="cw" id="cw-Daq1b"></div><span class="rp">x 15</span><span class="rs"> -</span><span class="rc">Leg press unilat. DIREITO leve</span></div>
+</div></div>
+<div class="gp" id="g-Dr2"><div class="gh" onclick="tog('Dr2','d')"><div class="gi"><div class="gb2"><span class="bge brb">REABILITACAO</span><span class="sc">3 s&#233;ries</span><span class="sd" id="sd-Dr2">0/3</span></div><div class="gn2">Agachamento Bulgaro</div><div class="gal">&#9888; Perna direita = trabalho. Esquerda = apoio</div></div><span class="chv" id="ch-Dr2">&#9660;</span></div><div class="gbdy" id="b-Dr2"><div class="sr" id="sr-Dr2a"><div class="sc2" onclick="td('Dr2a',this)">1</div><div class="cw" id="cw-Dr2a"></div><span class="rp">&#215; 8-12</span><span class="rs">&#183; 2 min</span><span class="rc">Descer 2-3s ctrl</span></div>
+<div class="sr" id="sr-Dr2b"><div class="sc2" onclick="td('Dr2b',this)">2</div><div class="cw" id="cw-Dr2b"></div><span class="rp">&#215; 8-12</span><span class="rs">&#183; 2 min</span></div>
+<div class="sr" id="sr-Dr2c"><div class="sc2" onclick="td('Dr2c',this)">3</div><div class="cw" id="cw-Dr2c"></div><span class="rp">&#215; 8-12</span><span class="rs">&#183; 2 min</span></div>
+<div class="pb"><span class="pt">&#128200; Aumentar carga quando forma perfeita</span></div>
+<div class="rf">&#128218; McCurdy et al. 2010 - 85% carga no membro de trabalho</div>
+<a class="vl" href="https://www.youtube.com/results?search_query=agachamento+bulgaro+execucao" target="_blank">&#9654; Ver execu&#231;&#227;o</a>
+</div></div>
+<div class="gp" id="g-Dr3"><div class="gh" onclick="tog('Dr3','d')"><div class="gi"><div class="gb2"><span class="bge brb">REABILITACAO</span><span class="sc">3 s&#233;ries</span><span class="sd" id="sd-Dr3">0/3</span></div><div class="gn2">Leg Press Unilateral - DIREITO</div><div class="gal">&#9888; Amplitude 0-70 graus. Apenas perna direita</div></div><span class="chv" id="ch-Dr3">&#9660;</span></div><div class="gbdy" id="b-Dr3"><div class="sr" id="sr-Dr3a"><div class="sc2" onclick="td('Dr3a',this)">1</div><div class="cw" id="cw-Dr3a"></div><span class="rp">&#215; 10-15</span><span class="rs">&#183; 2-3 min</span><span class="rc">Descer 2s 0-70graus</span></div>
+<div class="sr" id="sr-Dr3b"><div class="sc2" onclick="td('Dr3b',this)">2</div><div class="cw" id="cw-Dr3b"></div><span class="rp">&#215; 10-15</span><span class="rs">&#183; 2-3 min</span></div>
+<div class="sr" id="sr-Dr3c"><div class="sc2" onclick="td('Dr3c',this)">3</div><div class="cw" id="cw-Dr3c"></div><span class="rp">&#215; 10-15</span><span class="rs">&#183; 2-3 min</span></div>
+<div class="pb"><span class="pt">&#128200; Progredir amplitude antes de carga</span></div>
+<div class="rf">&#128218; Kongsgaard et al. 2009 - amplitude reduzida diminui tensao patelar</div>
+</div></div>
+<div class="gp" id="g-Di1"><div class="gh" onclick="tog('Di1','d')"><div class="gi"><div class="gb2"><span class="bge bis">ISOLADOR</span><span class="sc">4 s&#233;ries</span><span class="sd" id="sd-Di1">0/4</span></div><div class="gn2">Abducao de Quadril</div></div><span class="chv" id="ch-Di1">&#9660;</span></div><div class="gbdy" id="b-Di1"><div class="sr" id="sr-Di1a"><div class="sc2" onclick="td('Di1a',this)">1</div><div class="cw" id="cw-Di1a"></div><span class="rp">&#215; 12-15</span><span class="rs">&#183; 45-60s</span><span class="rc">1s pico 2s volta</span></div>
+<div class="sr" id="sr-Di1b"><div class="sc2" onclick="td('Di1b',this)">2</div><div class="cw" id="cw-Di1b"></div><span class="rp">&#215; 12-15</span><span class="rs">&#183; 45-60s</span></div>
+<div class="sr" id="sr-Di1c"><div class="sc2" onclick="td('Di1c',this)">3</div><div class="cw" id="cw-Di1c"></div><span class="rp">&#215; 12-15</span><span class="rs">&#183; 45-60s</span></div>
+<div class="sr" id="sr-Di1d"><div class="sc2" onclick="td('Di1d',this)">4</div><div class="cw" id="cw-Di1d"></div><span class="rp">&#215; 12-15</span><span class="rs">&#183; 45-60s</span></div>
+<div class="ab gn">Volume aumentado - prioridade para estabilidade patelar bilateral</div>
+<div class="rf">&#128218; Dierks et al. 2008</div>
+</div></div>
+<div class="gp" id="g-Dr4"><div class="gh" onclick="tog('Dr4','d')"><div class="gi"><div class="gb2"><span class="bge brb">REABILITACAO</span><span class="sc">3 series cada</span></div><div class="gn2">Wall Sit + Step-Up Unilateral</div></div><span class="chv" id="ch-Dr4">v</span></div><div class="gbdy" id="b-Dr4">
+<div class="slbl">WALL SIT</div>
+<div class="sr" id="sr-Dr4a"><div class="sc2" onclick="td('Dr4a',this)">1</div><span style="color:#E8F5E8;font-size:13px;font-weight:700;margin-left:4px">Peso corporal</span><span class="rp" style="margin-left:8px">x 30-45s</span><span class="rs"> 60s</span> <span class="rc">Costas na parede 90</span></div>
+<div class="sr" id="sr-Dr4b"><div class="sc2" onclick="td('Dr4b',this)">2</div><span style="color:#E8F5E8;font-size:13px;font-weight:700;margin-left:4px">Peso corporal</span><span class="rp" style="margin-left:8px">x 30-45s</span><span class="rs"> 60s</span></div>
+<div class="sr" id="sr-Dr4c"><div class="sc2" onclick="td('Dr4c',this)">3</div><span style="color:#E8F5E8;font-size:13px;font-weight:700;margin-left:4px">Peso corporal</span><span class="rp" style="margin-left:8px">x 30-45s</span><span class="rs"> 60s</span></div>
+<div class="obs">Se dor joelho esquerdo maior que 3 - apenas perna direita</div>
+<div class="slbl">STEP-UP UNILATERAL</div>
+<div class="sr" id="sr-Dr4d"><div class="sc2" onclick="td('Dr4d',this)">1</div><span style="color:#E8F5E8;font-size:13px;font-weight:700;margin-left:4px">Peso corporal</span><span class="rp" style="margin-left:8px">x 10-12 cada</span><span class="rs"> 60s</span> <span class="rc">Degrau 15cm</span></div>
+<div class="sr" id="sr-Dr4e"><div class="sc2" onclick="td('Dr4e',this)">2</div><span style="color:#E8F5E8;font-size:13px;font-weight:700;margin-left:4px">Peso corporal</span><span class="rp" style="margin-left:8px">x 10-12 cada</span><span class="rs"> 60s</span></div>
+<div class="sr" id="sr-Dr4f"><div class="sc2" onclick="td('Dr4f',this)">3</div><span style="color:#E8F5E8;font-size:13px;font-weight:700;margin-left:4px">Peso corporal</span><span class="rp" style="margin-left:8px">x 10-12 cada</span><span class="rs"> 60s</span></div>
+<a class="vl" href="https://www.youtube.com/results?search_query=wall+sit+step+up+reabilitacao+joelho" target="_blank">Ver exercicios</a>
+</div></div>
+<div class="gp" id="g-Dss1"><div class="gh" onclick="tog('Dss1','d')"><div class="gi"><div class="gb2"><span class="bge bss">SUPERSET</span><span class="sc">3 ciclos</span></div><div class="gn2">Elevacao Lateral Sentado + Prancha</div></div><span class="chv" id="ch-Dss1">&#9660;</span></div><div class="gbdy" id="b-Dss1"><div class="ssG"><div class="ssC"><div class="ssL">A</div><div class="ssN">Elevacao Lateral Sentado</div><div class="ssW" id="cw-Dss1a"></div><div class="ssI">10-15 reps</div><div class="ssK">1s topo 2-3s descer</div></div><div class="ssC"><div class="ssL">B</div><div class="ssN">Prancha no Colchao</div><div class="ssW" id="cw-Dss1b"></div><div class="ssI">30-45s</div><div class="ssK">Abdomen + gluteos</div></div></div><div class="ssCy">&#128260; 3 ciclos &#183; descanso 45-60s</div><div class="pb"><span class="pt">&#128200; Elevacao: 15/15/15 aumentar. Prancha: 45/45/45s mais dificil</span></div>
+</div></div>
+<div class="gp" id="g-Di2"><div class="gh" onclick="tog('Di2','d')"><div class="gi"><div class="gb2"><span class="bge bis">ISOLADOR</span><span class="sc">3 s&#233;ries</span><span class="sd" id="sd-Di2">0/3</span></div><div class="gn2">Desenvolvimento Maquina</div></div><span class="chv" id="ch-Di2">&#9660;</span></div><div class="gbdy" id="b-Di2"><div class="sr" id="sr-Di2a"><div class="sc2" onclick="td('Di2a',this)">1</div><div class="cw" id="cw-Di2a"></div><span class="rp">&#215; 8-12</span><span class="rs">&#183; 2 min</span><span class="rc">Descer 2s ctrl</span></div>
+<div class="sr" id="sr-Di2b"><div class="sc2" onclick="td('Di2b',this)">2</div><div class="cw" id="cw-Di2b"></div><span class="rp">&#215; 8-12</span><span class="rs">&#183; 2 min</span></div>
+<div class="sr" id="sr-Di2c"><div class="sc2" onclick="td('Di2c',this)">3</div><div class="cw" id="cw-Di2c"></div><span class="rp">&#215; 8-12</span><span class="rs">&#183; 2 min</span></div>
+<div class="obs">Opcional: 1 serie leve de 10 reps antes se sentir necessidade</div>
+<div class="pb"><span class="pt">&#128200; 12/12/12 boa execucao aumentar</span></div>
+<a class="vl" href="https://www.youtube.com/results?search_query=desenvolvimento+maquina+ombro+execucao" target="_blank">&#9654; Ver execu&#231;&#227;o</a>
+</div></div>
+<div class="gp" id="g-Daq2"><div class="gh" onclick="tog('Daq2','d')"><div class="gi"><div class="gb2"><span class="bge baq">AQUECIMENTO</span></div><div class="gn2">Aquecimento - Panturrilha em Pe</div></div><span class="chv" id="ch-Daq2">&#9660;</span></div><div class="gbdy" id="b-Daq2"><div class="sr" id="sr-Daq2a"><div class="sc2" onclick="td('Daq2a',this)">1</div><div class="cw" id="cw-Daq2a"></div><span class="rp">&#215; 15-20</span><span class="rs">&#183; 30-40s</span><span class="rc">Metade da carga</span></div>
+</div></div>
+<div class="gp" id="g-Dp1"><div class="gh" onclick="tog('Dp1','d')"><div class="gi"><div class="gb2"><span class="bge bpr">PRINCIPAL</span><span class="sc">4 s&#233;ries</span><span class="sd" id="sd-Dp1">0/4</span></div><div class="gn2">Panturrilha em Pe com Halteres</div></div><span class="chv" id="ch-Dp1">&#9660;</span></div><div class="gbdy" id="b-Dp1"><div class="sr" id="sr-Dp1a"><div class="sc2" onclick="td('Dp1a',this)">1</div><div class="cw" id="cw-Dp1a"></div><span class="rp">&#215; 12-20</span><span class="rs">&#183; 45-60s</span><span class="rc">1s topo 2-3s descer</span></div>
+<div class="sr" id="sr-Dp1b"><div class="sc2" onclick="td('Dp1b',this)">2</div><div class="cw" id="cw-Dp1b"></div><span class="rp">&#215; 12-20</span><span class="rs">&#183; 45-60s</span></div>
+<div class="sr" id="sr-Dp1c"><div class="sc2" onclick="td('Dp1c',this)">3</div><div class="cw" id="cw-Dp1c"></div><span class="rp">&#215; 12-20</span><span class="rs">&#183; 45-60s</span></div>
+<div class="sr" id="sr-Dp1d"><div class="sc2" onclick="td('Dp1d',this)">4</div><div class="cw" id="cw-Dp1d"></div><span class="rp">&#215; 12-20</span><span class="rs">&#183; 45-60s</span></div>
+<div class="pb"><span class="pt">&#128200; 20/20/20/20 amplitude completa aumentar</span></div>
+</div></div>
+<div class="cc"><div class="ce">&#128693;</div><div><div class="ct">Cardio &#8212; Bike</div><div class="ci3">10-15 min &#183; Leve a moderada</div></div></div>
+<div class="mb"><div class="mt">MONITORAMENTO POS-TREINO D</div><div class="mr"><div class="mq">Imediato</div><div><div class="mc">Dor 0-10 ambos os joelhos</div><div class="ml">Acima de 4: gelo + repouso</div></div></div><div class="mr"><div class="mq">2h depois</div><div><div class="mc">Inchaco ou calor nos joelhos</div><div class="ml">Qualquer grau: reportar ao medico</div></div></div><div class="mr"><div class="mq">24h depois</div><div><div class="mc">Dor residual 0-10</div><div class="ml">Acima de 3: reduzir volume</div></div></div><div class="mr"><div class="mq">48h depois</div><div><div class="mc">Subir escadas sem dor</div><div class="ml">Se doloroso: suspender 1 semana</div></div></div></div>
+<div class="rb"><div class="rt">REGRA DE PROGRESSAO</div><div class="rr"><span class="rx">10/10/10/10</span><span class="ra">&#8594; aumentar carga</span></div><div class="rr"><span class="rx">10/9/8/7</span><span class="ra">&#8594; manter carga</span></div><div class="rr"><span class="rx">6/5/5/4</span><span class="ra">&#8594; carga alta demais</span></div><div class="rn">RIR 1&#8211;3 &#183; Isoladores podem chegar perto da falha</div></div><div class="dl"><div class="dt">DELOAD &#8212; a cada 5&#8211;7 semanas</div><div class="dd">Carga caindo &#183; Sono pior &#183; Dores articulares &#183; Motivacao baixa</div></div><div class="btr"><button class="btn" onclick="resetDone()">Resetar sessao</button><button class="btn" onclick="resetCargas()">Restaurar cargas</button></div>
 </div>
-<div class="t-foco">Quadríceps · Ombro · Core · Panturrilha</div>
-<div class="abox red">🔴 Joelho esquerdo com RUPTURA PARCIAL (retração 11mm). ZERO carga bilateral de extensão. Iniciar SEMPRE com isometria.</div>
-
-<!-- Isometria -->
-<div class="grupo" id="g-D_r1" style="background:#1A1005">
-  <div class="ghdr" onclick="toggleGrupo('D_r1','d')">
-    <div class="ginfo"><div class="gbadges"><span class="badge b-reab">REABILITAÇÃO</span><span class="scount">3 séries</span><span class="sdone" id="sd-D_r1">0/3</span></div><div class="gname">⚡ Isometria Pré-Treino — OBRIGATÓRIO</div></div>
-    <span class="chev" id="chev-D_r1">▾</span>
-  </div>
-  <div class="gbody" id="body-D_r1">
-    <div class="srow" id="sr-D_r1_1"><div class="scirc" onclick="toggleDone('D_r1_1')">1</div><div class="carga-wrap" id="cw-D_r1_1"></div><span class="sreps">30–45s</span><span class="srest">· 2 min</span><span class="scad">Joelho 60° · não mover</span></div>
-    <div class="srow" id="sr-D_r1_2"><div class="scirc" onclick="toggleDone('D_r1_2')">2</div><div class="carga-wrap" id="cw-D_r1_2"></div><span class="sreps">30–45s</span><span class="srest">· 2 min</span></div>
-    <div class="srow" id="sr-D_r1_3"><div class="scirc" onclick="toggleDone('D_r1_3')">3</div><div class="carga-wrap" id="cw-D_r1_3"></div><span class="sreps">30–45s</span><span class="srest">· 2 min</span></div>
-    <div class="abox red">Dor > 4/10 em qualquer joelho → suspender e consultar médico</div>
-    <div class="ref-text">📚 Rio et al. 2015 — analgesia e redução de inibição cortical</div>
-    <a class="vlink" href="https://www.youtube.com/results?search_query=isometria+quadriceps+tendinopatia+patelar+reabilitação" target="_blank">▶ Ver protocolo no YouTube</a>
-  </div>
-</div>
-
-<!-- Búlgaro -->
-<div class="grupo" id="g-D_r2">
-  <div class="ghdr" onclick="toggleGrupo('D_r2','d')">
-    <div class="ginfo"><div class="gbadges"><span class="badge b-reab">REABILITAÇÃO</span><span class="scount">3 séries</span><span class="sdone" id="sd-D_r2">0/3</span></div><div class="gname">Agachamento Búlgaro</div><div class="galerta">⚠ Perna direita = trabalho · Esquerda = apoio</div></div>
-    <span class="chev" id="chev-D_r2">▾</span>
-  </div>
-  <div class="gbody" id="body-D_r2">
-    <div class="srow" id="sr-D_r2_1"><div class="scirc" onclick="toggleDone('D_r2_1')">1</div><div class="carga-wrap" id="cw-D_r2_1"></div><span class="sreps">× 8–12</span><span class="srest">· 2 min</span><span class="scad">Descer 2–3s ctrl</span></div>
-    <div class="srow" id="sr-D_r2_2"><div class="scirc" onclick="toggleDone('D_r2_2')">2</div><div class="carga-wrap" id="cw-D_r2_2"></div><span class="sreps">× 8–12</span><span class="srest">· 2 min</span></div>
-    <div class="srow" id="sr-D_r2_3"><div class="scirc" onclick="toggleDone('D_r2_3')">3</div><div class="carga-wrap" id="cw-D_r2_3"></div><span class="sreps">× 8–12</span><span class="srest">· 2 min</span></div>
-    <div class="prog-box"><span class="prog-text">📈 Aumentar carga quando forma perfeita</span></div>
-    <div class="ref-text">📚 McCurdy et al. 2010 — 85% carga no membro de trabalho</div>
-    <a class="vlink" href="https://www.youtube.com/results?search_query=agachamento+búlgaro+split+squat+execução" target="_blank">▶ Ver execução no YouTube</a>
-  </div>
-</div>
-
-<!-- Leg Press Unilateral -->
-<div class="grupo" id="g-D_r3">
-  <div class="ghdr" onclick="toggleGrupo('D_r3','d')">
-    <div class="ginfo"><div class="gbadges"><span class="badge b-reab">REABILITAÇÃO</span><span class="scount">3 séries</span><span class="sdone" id="sd-D_r3">0/3</span></div><div class="gname">Leg Press Unilateral — DIREITO</div><div class="galerta">⚠ Apenas perna direita · Amplitude 0–70°</div></div>
-    <span class="chev" id="chev-D_r3">▾</span>
-  </div>
-  <div class="gbody" id="body-D_r3">
-    <div class="srow" id="sr-D_r3_1"><div class="scirc" onclick="toggleDone('D_r3_1')">1</div><div class="carga-wrap" id="cw-D_r3_1"></div><span class="sreps">× 10–15</span><span class="srest">· 2–3 min</span><span class="scad">0–70° amplitude</span></div>
-    <div class="srow" id="sr-D_r3_2"><div class="scirc" onclick="toggleDone('D_r3_2')">2</div><div class="carga-wrap" id="cw-D_r3_2"></div><span class="sreps">× 10–15</span><span class="srest">· 2–3 min</span></div>
-    <div class="srow" id="sr-D_r3_3"><div class="scirc" onclick="toggleDone('D_r3_3')">3</div><div class="carga-wrap" id="cw-D_r3_3"></div><span class="sreps">× 10–15</span><span class="srest">· 2–3 min</span></div>
-    <div class="prog-box"><span class="prog-text">📈 Progredir amplitude antes de carga</span></div>
-    <div class="ref-text">📚 Kongsgaard et al. 2009 — amplitude reduzida ↓ tensão patelar</div>
-    <a class="vlink" href="https://www.youtube.com/results?search_query=leg+press+unilateral+joelho+reabilitação" target="_blank">▶ Ver execução no YouTube</a>
-  </div>
-</div>
-
-<!-- Abdução D -->
-<div class="grupo" id="g-D_i1">
-  <div class="ghdr" onclick="toggleGrupo('D_i1','d')">
-    <div class="ginfo"><div class="gbadges"><span class="badge b-isolador">ISOLADOR</span><span class="scount">4 séries</span><span class="sdone" id="sd-D_i1">0/4</span></div><div class="gname">Abdução de Quadril</div></div>
-    <span class="chev" id="chev-D_i1">▾</span>
-  </div>
-  <div class="gbody" id="body-D_i1">
-    <div class="srow" id="sr-D_i1_1"><div class="scirc" onclick="toggleDone('D_i1_1')">1</div><div class="carga-wrap" id="cw-D_i1_1"></div><span class="sreps">× 12–15</span><span class="srest">· 45–60s</span><span class="scad">1s pico · 2s volta</span></div>
-    <div class="srow" id="sr-D_i1_2"><div class="scirc" onclick="toggleDone('D_i1_2')">2</div><div class="carga-wrap" id="cw-D_i1_2"></div><span class="sreps">× 12–15</span><span class="srest">· 45–60s</span></div>
-    <div class="srow" id="sr-D_i1_3"><div class="scirc" onclick="toggleDone('D_i1_3')">3</div><div class="carga-wrap" id="cw-D_i1_3"></div><span class="sreps">× 12–15</span><span class="srest">· 45–60s</span></div>
-    <div class="srow" id="sr-D_i1_4"><div class="scirc" onclick="toggleDone('D_i1_4')">4</div><div class="carga-wrap" id="cw-D_i1_4"></div><span class="sreps">× 12–15</span><span class="srest">· 45–60s</span></div>
-    <div class="abox green">✅ Volume aumentado — prioridade máxima para estabilidade patelar bilateral</div>
-    <div class="ref-text">📚 Dierks et al. 2008</div>
-  </div>
-</div>
-
-<!-- Wall Sit + Step Up -->
-<div class="grupo" id="g-D_r4">
-  <div class="ghdr" onclick="toggleGrupo('D_r4','d')">
-    <div class="ginfo"><div class="gbadges"><span class="badge b-reab">REABILITAÇÃO</span><span class="scount">3 séries</span></div><div class="gname">Wall Sit + Step-Up</div></div>
-    <span class="chev" id="chev-D_r4">▾</span>
-  </div>
-  <div class="gbody" id="body-D_r4">
-    <div class="srow" id="sr-D_r4_1"><div class="scirc" onclick="toggleDone('D_r4_1')">1</div><span style="color:#E8F5E8;font-size:13px;font-weight:700">Wall Sit</span><span class="sreps" style="margin-left:8px">30–45s</span><span class="srest">· 60s</span><span class="scad">Costas na parede 90°</span></div>
-    <div class="srow" id="sr-D_r4_2"><div class="scirc" onclick="toggleDone('D_r4_2')">2</div><span style="color:#E8F5E8;font-size:13px;font-weight:700">Wall Sit</span><span class="sreps" style="margin-left:8px">30–45s</span><span class="srest">· 60s</span></div>
-    <div class="srow" id="sr-D_r4_3"><div class="scirc" onclick="toggleDone('D_r4_3')">3</div><span style="color:#E8F5E8;font-size:13px;font-weight:700">Wall Sit</span><span class="sreps" style="margin-left:8px">30–45s</span><span class="srest">· 60s</span></div>
-    <div style="height:6px"></div>
-    <div class="srow" id="sr-D_r4_4"><div class="scirc" onclick="toggleDone('D_r4_4')">1</div><span style="color:#E8F5E8;font-size:13px;font-weight:700">Step-Up</span><span class="sreps" style="margin-left:8px">10–12 cada</span><span class="srest">· 60s</span><span class="scad">Degrau 15cm</span></div>
-    <div class="srow" id="sr-D_r4_5"><div class="scirc" onclick="toggleDone('D_r4_5')">2</div><span style="color:#E8F5E8;font-size:13px;font-weight:700">Step-Up</span><span class="sreps" style="margin-left:8px">10–12 cada</span><span class="srest">· 60s</span></div>
-    <div class="srow" id="sr-D_r4_6"><div class="scirc" onclick="toggleDone('D_r4_6')">3</div><span style="color:#E8F5E8;font-size:13px;font-weight:700">Step-Up</span><span class="sreps" style="margin-left:8px">10–12 cada</span><span class="srest">· 60s</span></div>
-    <div class="abox orange">Wall Sit: se dor joelho esquerdo > 3 → apenas direito</div>
-    <a class="vlink" href="https://www.youtube.com/results?search_query=wall+sit+step+up+reabilitação+joelho+tendão+patelar" target="_blank">▶ Ver exercícios no YouTube</a>
-  </div>
-</div>
-
-<!-- Superset Elevação + Prancha D -->
-<div class="grupo" id="g-D_ss1">
-  <div class="ghdr" onclick="toggleGrupo('D_ss1','d')">
-    <div class="ginfo"><div class="gbadges"><span class="badge b-superset">SUPERSET</span><span class="scount">3 ciclos</span></div><div class="gname">Elevação Lateral + Prancha</div></div>
-    <span class="chev" id="chev-D_ss1">▾</span>
-  </div>
-  <div class="gbody" id="body-D_ss1">
-    <div class="ss-grid">
-      <div class="ss-card"><div class="ss-letter">A</div><div class="ss-nome">Elevação Lateral Sentado</div><div class="carga-wrap" id="cw-D_ss1_a" style="margin-bottom:4px"></div><div class="ss-info">10–15 reps</div><div class="ss-cad">1s topo · 2–3s descer</div></div>
-      <div class="ss-card"><div class="ss-letter">B</div><div class="ss-nome">Prancha no Colchão</div><div class="carga-wrap" id="cw-D_ss1_b" style="margin-bottom:4px"></div><div class="ss-info">30–45s</div><div class="ss-cad">Abdômen + glúteos</div></div>
-    </div>
-    <div class="ss-ciclos">🔄 3 ciclos · descanso 45–60s após cada</div>
-  </div>
-</div>
-
-<!-- Desenvolvimento D -->
-<div class="grupo" id="g-D_i2">
-  <div class="ghdr" onclick="toggleGrupo('D_i2','d')">
-    <div class="ginfo"><div class="gbadges"><span class="badge b-isolador">ISOLADOR</span><span class="scount">3 séries</span><span class="sdone" id="sd-D_i2">0/3</span></div><div class="gname">Desenvolvimento Máquina</div></div>
-    <span class="chev" id="chev-D_i2">▾</span>
-  </div>
-  <div class="gbody" id="body-D_i2">
-    <div class="srow" id="sr-D_i2_1"><div class="scirc" onclick="toggleDone('D_i2_1')">1</div><div class="carga-wrap" id="cw-D_i2_1"></div><span class="sreps">× 8–12</span><span class="srest">· 2 min</span><span class="scad">Descer 2s · ctrl</span></div>
-    <div class="srow" id="sr-D_i2_2"><div class="scirc" onclick="toggleDone('D_i2_2')">2</div><div class="carga-wrap" id="cw-D_i2_2"></div><span class="sreps">× 8–12</span><span class="srest">· 2 min</span></div>
-    <div class="srow" id="sr-D_i2_3"><div class="scirc" onclick="toggleDone('D_i2_3')">3</div><div class="carga-wrap" id="cw-D_i2_3"></div><span class="sreps">× 8–12</span><span class="srest">· 2 min</span></div>
-    <div class="prog-box"><span class="prog-text">📈 12/12/12 → aumentar carga</span></div>
-    <a class="vlink" href="https://www.youtube.com/results?search_query=desenvolvimento+máquina+ombro+execução" target="_blank">▶ Ver execução no YouTube</a>
-  </div>
-</div>
-
-<!-- Panturrilha D -->
-<div class="grupo" id="g-D_p1">
-  <div class="ghdr" onclick="toggleGrupo('D_p1','d')">
-    <div class="ginfo"><div class="gbadges"><span class="badge b-principal">PRINCIPAL</span><span class="scount">4 séries</span><span class="sdone" id="sd-D_p1">0/4</span></div><div class="gname">Panturrilha em Pé</div></div>
-    <span class="chev" id="chev-D_p1">▾</span>
-  </div>
-  <div class="gbody" id="body-D_p1">
-    <div class="srow" id="sr-D_p1_1"><div class="scirc" onclick="toggleDone('D_p1_1')">1</div><div class="carga-wrap" id="cw-D_p1_1"></div><span class="sreps">× 12–20</span><span class="srest">· 45–60s</span><span class="scad">1s topo · 2–3s descer</span></div>
-    <div class="srow" id="sr-D_p1_2"><div class="scirc" onclick="toggleDone('D_p1_2')">2</div><div class="carga-wrap" id="cw-D_p1_2"></div><span class="sreps">× 12–20</span><span class="srest">· 45–60s</span></div>
-    <div class="srow" id="sr-D_p1_3"><div class="scirc" onclick="toggleDone('D_p1_3')">3</div><div class="carga-wrap" id="cw-D_p1_3"></div><span class="sreps">× 12–20</span><span class="srest">· 45–60s</span></div>
-    <div class="srow" id="sr-D_p1_4"><div class="scirc" onclick="toggleDone('D_p1_4')">4</div><div class="carga-wrap" id="cw-D_p1_4"></div><span class="sreps">× 12–20</span><span class="srest">· 45–60s</span></div>
-    <div class="prog-box"><span class="prog-text">📈 20/20/20/20 → aumentar carga</span></div>
-  </div>
-</div>
-
-<div class="cardio-card"><div class="cardio-emoji">🚴</div><div><div class="cardio-title">Cardio — Bike</div><div class="cardio-info">10–15 min · Leve a moderada</div></div></div>
-
-<!-- Monitoramento D -->
-<div class="mon-box">
-  <div class="mon-title">🩺 MONITORAMENTO PÓS-TREINO D</div>
-  <div class="mon-row"><div class="mon-q">Imediato</div><div><div class="mon-c">Dor 0–10 em ambos os joelhos</div><div class="mon-l">→ Acima de 4: gelo + repouso</div></div></div>
-  <div class="mon-row"><div class="mon-q">2h depois</div><div><div class="mon-c">Inchaço ou calor nos joelhos</div><div class="mon-l">→ Qualquer grau: reportar ao médico</div></div></div>
-  <div class="mon-row"><div class="mon-q">24h depois</div><div><div class="mon-c">Dor residual 0–10</div><div class="mon-l">→ Acima de 3: reduzir volume</div></div></div>
-  <div class="mon-row"><div class="mon-q">48h depois</div><div><div class="mon-c">Subir escadas sem dor</div><div class="mon-l">→ Se doloroso: suspender 1 semana</div></div></div>
-</div>
-
-<div class="deload" style="margin-top:10px"><div class="deload-title">⚡ DELOAD — a cada 5–7 semanas</div><div class="deload-text">Carga caindo · Sono pior · Dores articulares · Falta de motivação · Pump reduzido</div></div>
-<div class="btn-row"><button class="btn" onclick="resetDone()">↺ Resetar sessão</button><button class="btn" onclick="resetCargas()">↺ Restaurar cargas</button></div>
-</div>
-
+<div class="ibar" id="ibar"><div><div style="color:var(--g);font-size:11px;font-weight:800">Instalar como App</div><div style="color:#7AAE7A;font-size:10px;margin-top:1px">Safari - Compartilhar - Tela Inicial</div></div><button onclick="document.getElementById('ibar').style.display='none'" style="background:none;border:none;color:#4A6A4A;font-size:20px;cursor:pointer">X</button></div>
 <script>
-// ── Dados de carga padrão ─────────────────────────────────────────────
-const DEFAULTS = {
-  A_aq1_1:"15/15 kg", A_aq1_2:"25/25 kg", A_aq1_3:"30/30 kg",
-  A_p1_1:"40/40 kg",  A_p1_2:"40/40 kg",  A_p1_3:"40/40 kg",  A_p1_4:"40/40 kg",
-  A_p2_1:"85 kg",     A_p2_2:"85 kg",     A_p2_3:"85 kg",
-  A_i1_1:"10 kg",     A_i1_2:"10 kg",     A_i1_3:"10 kg",
-  A_ss1_a:"7 kg",     A_ss1_b:"Peso corporal",
-  A_i2_1:"22,5 kg",   A_i2_2:"22,5 kg",   A_i2_3:"22,5 kg",
-  A_i3_1:"21 kg",     A_i3_2:"21 kg",
-  A_p3_1:"10/10 kg",  A_p3_2:"10/10 kg",  A_p3_3:"10/10 kg",  A_p3_4:"10/10 kg",
-  B_p1_1:"30/30 kg",  B_p1_2:"30/30 kg",  B_p1_3:"30/30 kg",  B_p1_4:"30/30 kg",
-  B_p2_1:"50 kg",     B_p2_2:"50 kg",     B_p2_3:"50 kg",
-  B_p3_1:"—",         B_p3_2:"—",         B_p3_3:"—",         B_p3_4:"—",
-  B_i1_1:"54 kg",     B_i1_2:"54 kg",     B_i1_3:"54 kg",
-  C_p1_1:"70 kg",     C_p1_2:"70 kg",     C_p1_3:"70 kg",     C_p1_4:"70 kg",
-  C_p2_1:"70 kg",     C_p2_2:"70 kg",     C_p2_3:"70 kg",     C_p2_4:"70 kg",
-  C_ss1_a:"6 kg",     C_ss1_b:"26 kg",
-  C_i1_1:"41 kg",     C_i1_2:"41 kg",
-  D_r1_1:"70% contr", D_r1_2:"70% contr", D_r1_3:"70% contr",
-  D_r2_1:"5–10 kg",   D_r2_2:"5–10 kg",   D_r2_3:"5–10 kg",
-  D_r3_1:"40–50%",    D_r3_2:"40–50%",    D_r3_3:"40–50%",
-  D_i1_1:"54 kg",     D_i1_2:"54 kg",     D_i1_3:"54 kg",     D_i1_4:"54 kg",
-  D_ss1_a:"7 kg",     D_ss1_b:"—",
-  D_i2_1:"30 kg",     D_i2_2:"30 kg",     D_i2_3:"30 kg",
-  D_p1_1:"—",         D_p1_2:"—",         D_p1_3:"—",         D_p1_4:"—",
+const DF={
+Aaq1a:"15/15 kg",Aaq1b:"25/25 kg",Aaq1c:"30/30 kg",Aaq2a:"Moderada",
+Ap1a:"40/40 kg",Ap1b:"40/40 kg",Ap1c:"40/40 kg",Ap1d:"40/40 kg",
+Ap2a:"85 kg",Ap2b:"85 kg",Ap2c:"85 kg",
+Ai1a:"10 kg",Ai1b:"10 kg",Ai1c:"10 kg",
+Ass1a:"7 kg",Ass1b:"Peso corporal",
+Ai2a:"22,5 kg",Ai2b:"22,5 kg",Ai2c:"22,5 kg",
+Ai3a:"21 kg",Ai3b:"21 kg",
+Aaq3a:"5/5 kg",Ap3a:"10/10 kg",Ap3b:"10/10 kg",Ap3c:"10/10 kg",Ap3d:"10/10 kg",
+Baq1a:"15/15 kg",Baq1b:"22,5/22,5 kg",Baq2a:"20 kg",Baq2b:"30 kg",
+Bp1a:"30/30 kg",Bp1b:"30/30 kg",Bp1c:"30/30 kg",Bp1d:"30/30 kg",
+Bp2a:"50 kg",Bp2b:"50 kg",Bp2c:"50 kg",
+Baq3a:"Leve",Baq3b:"Moderada",
+Bp3a:"definir",Bp3b:"definir",Bp3c:"definir",Bp3d:"definir",
+Bi1a:"50 kg",Bi1b:"50 kg",
+Bi2a:"54 kg",Bi2b:"54 kg",Bi2c:"54 kg",
+Caq1a:"24-25 kg",Caq1b:"36-37 kg",Caq1c:"45-46 kg",Caq2a:"Moderada",
+Cp1a:"70 kg",Cp1b:"70 kg",Cp1c:"70 kg",Cp1d:"70 kg",
+Cp2a:"70 kg",Cp2b:"70 kg",Cp2c:"70 kg",Cp2d:"70 kg",
+Cp3a:"15/15 kg",Cp3b:"15/15 kg",Cp3c:"15/15 kg",
+Css1a:"6 kg",Css1b:"26 kg",
+Ci1a:"23 kg",Ci1b:"23 kg",Ci2a:"12/12 kg",Ci2b:"12/12 kg",
+Ci3a:"41 kg",Ci3b:"41 kg",
+Daq1a:"10-15 kg",Daq1b:"30-40pct bilateral",
+Dr2a:"5-10 kg",Dr2b:"5-10 kg",Dr2c:"5-10 kg",
+Dr3a:"40-50pct bilateral",Dr3b:"40-50pct bilateral",Dr3c:"40-50pct bilateral",
+Di1a:"54 kg",Di1b:"54 kg",Di1c:"54 kg",Di1d:"54 kg",
+Dss1a:"7 kg",Dss1b:"-",
+Di2a:"30 kg",Di2b:"30 kg",Di2c:"30 kg",
+Daq2a:"Metade",Dp1a:"definir",Dp1b:"definir",Dp1c:"definir",Dp1d:"definir"
 };
-
-// Série → grupo mapeamento para contador
-const SERIE_GRUPO = {
-  A_p1_1:"A_p1",A_p1_2:"A_p1",A_p1_3:"A_p1",A_p1_4:"A_p1",
-  A_p2_1:"A_p2",A_p2_2:"A_p2",A_p2_3:"A_p2",
-  A_i1_1:"A_i1",A_i1_2:"A_i1",A_i1_3:"A_i1",
-  A_i2_1:"A_i2",A_i2_2:"A_i2",A_i2_3:"A_i2",
-  A_p3_1:"A_p3",A_p3_2:"A_p3",A_p3_3:"A_p3",A_p3_4:"A_p3",
-  B_p1_1:"B_p1",B_p1_2:"B_p1",B_p1_3:"B_p1",B_p1_4:"B_p1",
-  B_p2_1:"B_p2",B_p2_2:"B_p2",B_p2_3:"B_p2",
-  B_p3_1:"B_p3",B_p3_2:"B_p3",B_p3_3:"B_p3",B_p3_4:"B_p3",
-  B_i1_1:"B_i1",B_i1_2:"B_i1",B_i1_3:"B_i1",
-  C_p1_1:"C_p1",C_p1_2:"C_p1",C_p1_3:"C_p1",C_p1_4:"C_p1",
-  C_p2_1:"C_p2",C_p2_2:"C_p2",C_p2_3:"C_p2",C_p2_4:"C_p2",
-  C_i1_1:"C_i1",C_i1_2:"C_i1",
-  D_r1_1:"D_r1",D_r1_2:"D_r1",D_r1_3:"D_r1",
-  D_r2_1:"D_r2",D_r2_2:"D_r2",D_r2_3:"D_r2",
-  D_r3_1:"D_r3",D_r3_2:"D_r3",D_r3_3:"D_r3",
-  D_i1_1:"D_i1",D_i1_2:"D_i1",D_i1_3:"D_i1",D_i1_4:"D_i1",
-  D_i2_1:"D_i2",D_i2_2:"D_i2",D_i2_3:"D_i2",
-  D_p1_1:"D_p1",D_p1_2:"D_p1",D_p1_3:"D_p1",D_p1_4:"D_p1",
+const SG={
+Ap1a:"Ap1",Ap1b:"Ap1",Ap1c:"Ap1",Ap1d:"Ap1",
+Ap2a:"Ap2",Ap2b:"Ap2",Ap2c:"Ap2",
+Ai1a:"Ai1",Ai1b:"Ai1",Ai1c:"Ai1",
+Ai2a:"Ai2",Ai2b:"Ai2",Ai2c:"Ai2",
+Ai3a:"Ai3",Ai3b:"Ai3",
+Ap3a:"Ap3",Ap3b:"Ap3",Ap3c:"Ap3",Ap3d:"Ap3",
+Bp1a:"Bp1",Bp1b:"Bp1",Bp1c:"Bp1",Bp1d:"Bp1",
+Bp2a:"Bp2",Bp2b:"Bp2",Bp2c:"Bp2",
+Bp3a:"Bp3",Bp3b:"Bp3",Bp3c:"Bp3",Bp3d:"Bp3",
+Bi1a:"Bi1",Bi1b:"Bi1",
+Bi2a:"Bi2",Bi2b:"Bi2",Bi2c:"Bi2",
+Bco11:"Bco1",Bco12:"Bco1",Bco13:"Bco1",
+Cp1a:"Cp1",Cp1b:"Cp1",Cp1c:"Cp1",Cp1d:"Cp1",
+Cp2a:"Cp2",Cp2b:"Cp2",Cp2c:"Cp2",Cp2d:"Cp2",
+Cp3a:"Cp3",Cp3b:"Cp3",Cp3c:"Cp3",
+Ci1a:"Ci1",Ci1b:"Ci1",Ci2a:"Ci2",Ci2b:"Ci2",Ci3a:"Ci3",Ci3b:"Ci3",
+Dr1a:"Dr1",Dr1b:"Dr1",Dr1c:"Dr1",
+Dr2a:"Dr2",Dr2b:"Dr2",Dr2c:"Dr2",
+Dr3a:"Dr3",Dr3b:"Dr3",Dr3c:"Dr3",
+Di1a:"Di1",Di1b:"Di1",Di1c:"Di1",Di1d:"Di1",
+Di2a:"Di2",Di2b:"Di2",Di2c:"Di2",
+Dp1a:"Dp1",Dp1b:"Dp1",Dp1c:"Dp1",Dp1d:"Dp1"
 };
-
-const GRUPO_TOTAL = {
-  A_p1:4,A_p2:3,A_i1:3,A_i2:3,A_p3:4,
-  B_p1:4,B_p2:3,B_p3:4,B_i1:3,
-  C_p1:4,C_p2:4,C_i1:2,
-  D_r1:3,D_r2:3,D_r3:3,D_i1:4,D_i2:3,D_p1:4,
-};
-
-let cargas = {};
-let done = {};
-let editingId = null;
-
-const STORAGE_KEY = "diego-treino-cargas";
-
-function loadData() {
-  try { cargas = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); } catch { cargas = {}; }
-}
-function saveData() {
-  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(cargas)); } catch {}
-  showToast();
-}
-function showToast() {
-  const t = document.getElementById("toast");
-  t.classList.add("show");
-  setTimeout(() => t.classList.remove("show"), 1600);
-}
-
-// ── Renderiza todos os campos de carga ───────────────────────────────
-function renderAllCargas() {
-  Object.keys(DEFAULTS).forEach(id => renderCarga(id));
-}
-
-function renderCarga(id) {
-  const el = document.getElementById("cw-" + id);
-  if (!el) return;
-  const val = cargas[id] || DEFAULTS[id];
-  const edited = !!cargas[id] && cargas[id] !== DEFAULTS[id];
-
-  if (editingId === id) {
-    el.innerHTML = `
-      <input class="carga-input" id="inp-${id}" value="${val}" onkeydown="handleKey(event,'${id}')" />
-      <button class="carga-ok" onclick="confirmCarga('${id}')">✓</button>
-      <button class="carga-cancel" onclick="cancelEdit('${id}')">✕</button>
-    `;
-    setTimeout(() => { const inp = document.getElementById("inp-"+id); if(inp){inp.focus();inp.select();} }, 30);
-  } else {
-    el.innerHTML = `
-      <button class="carga-val ${edited?'edited':''}" onclick="startEdit('${id}')">${val}</button>
-      <button class="edit-icon" onclick="startEdit('${id}')">✏</button>
-    `;
+const GT={Ap1:4,Ap2:3,Ai1:3,Ai2:3,Ai3:2,Ap3:4,Bp1:4,Bp2:3,Bp3:4,Bi1:2,Bi2:3,Bco1:3,Cp1:4,Cp2:4,Cp3:3,Ci1:2,Ci2:2,Ci3:2,Dr1:3,Dr2:3,Dr3:3,Di1:4,Di2:3,Dp1:4};
+let C={},dn={},eid=null;
+const SK="tb-v5";
+function load(){try{C=JSON.parse(localStorage.getItem(SK)||"{}")}catch{C={}}}
+function save(){try{localStorage.setItem(SK,JSON.stringify(C))}catch{}t2()}
+function t2(){const t=document.getElementById("toast");t.classList.add("show");setTimeout(()=>t.classList.remove("show"),1600)}
+function renderAll(){Object.keys(DF).forEach(id=>renderC(id))}
+function renderC(id){
+  const el=document.getElementById("cw-"+id);if(!el)return;
+  const val=C[id]||DF[id],ed=!!C[id]&&C[id]!==DF[id];
+  if(eid===id){
+    el.innerHTML=`<input class="ci2" id="inp-${id}" value="${val}" onkeydown="hk(event,'${id}')"><button class="cok" onclick="ok('${id}')">OK</button><button class="ccl" onclick="cancel('${id}')">X</button>`;
+    setTimeout(()=>{const i=document.getElementById("inp-"+id);if(i){i.focus();i.select()}},30);
+  }else{
+    el.innerHTML=`<button class="cv${ed?" ed":""}" onclick="startE('${id}')">${val}</button><button class="ei" onclick="startE('${id}')">edit</button>`;
   }
 }
-
-function startEdit(id) {
-  if (editingId && editingId !== id) cancelEdit(editingId);
-  editingId = id;
-  renderCarga(id);
+function startE(id){if(eid&&eid!==id)cancel(eid);eid=id;renderC(id)}
+function cancel(id){eid=null;renderC(id)}
+function ok(id){const i=document.getElementById("inp-"+id);if(!i)return;const v=i.value.trim()||DF[id];if(v!==DF[id])C[id]=v;else delete C[id];save();eid=null;renderC(id)}
+function hk(e,id){if(e.key==="Enter")ok(id);if(e.key==="Escape")cancel(id)}
+function td(id,circ){
+  dn[id]=!dn[id];
+  const row=document.getElementById("sr-"+id);
+  if(row)row.classList.toggle("dn",!!dn[id]);
+  if(circ){if(dn[id]){circ._o=circ.textContent;circ.textContent="OK"}else if(circ._o){circ.textContent=circ._o}}
+  updGC(SG[id]);
 }
-function cancelEdit(id) {
-  editingId = null;
-  renderCarga(id);
+function updGC(gid){
+  if(!gid||!GT[gid])return;
+  const total=GT[gid];
+  const done=Object.keys(dn).filter(k=>SG[k]===gid&&dn[k]).length;
+  const el=document.getElementById("sd-"+gid);
+  if(el){el.textContent=done+"/"+total;el.classList.toggle("all",done===total)}
 }
-function confirmCarga(id) {
-  const inp = document.getElementById("inp-"+id);
-  if (!inp) return;
-  const val = inp.value.trim() || DEFAULTS[id];
-  if (val !== DEFAULTS[id]) cargas[id] = val; else delete cargas[id];
-  saveData();
-  editingId = null;
-  renderCarga(id);
+function tog(id,tipo){
+  const body=document.getElementById("b-"+id),chev=document.getElementById("ch-"+id),gp=document.getElementById("g-"+id);
+  const isO=body.classList.contains("op");
+  body.classList.toggle("op",!isO);chev.classList.toggle("op",!isO);
+  gp.classList.remove("oa","od");
+  if(!isO)gp.classList.add(tipo==="d"?"od":"oa");
+  if(eid)cancel(eid);
 }
-function handleKey(e, id) {
-  if (e.key === "Enter") confirmCarga(id);
-  if (e.key === "Escape") cancelEdit(id);
-}
-
-// ── Done / séries ─────────────────────────────────────────────────────
-function toggleDone(id) {
-  done[id] = !done[id];
-  const row = document.getElementById("sr-"+id);
-  if (row) row.classList.toggle("done", !!done[id]);
-  const circ = row ? row.querySelector(".scirc") : null;
-  if (circ) {
-    const allInGroup = Object.keys(done).filter(k => SERIE_GRUPO[k] === SERIE_GRUPO[id]);
-    circ.textContent = done[id] ? "✓" : (parseInt(id.split("_").pop()) || 1);
-  }
-  updateGroupCounter(SERIE_GRUPO[id]);
-}
-
-function updateGroupCounter(gid) {
-  if (!gid) return;
-  const total = GRUPO_TOTAL[gid] || 0;
-  const doneCount = Object.keys(done).filter(k => SERIE_GRUPO[k] === gid && done[k]).length;
-  const el = document.getElementById("sd-"+gid);
-  if (el) { el.textContent = doneCount+"/"+total; el.classList.toggle("all", doneCount===total && total>0); }
-}
-
-// ── Tabs ─────────────────────────────────────────────────────────────
-function showTreino(t) {
-  document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
-  document.querySelectorAll(".tab").forEach(tb => tb.className = "tab");
+function showT(t){
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  document.querySelectorAll(".tab").forEach(tb=>{tb.classList.remove("oa","od");tb.querySelector(".tl").style.color="#5A8A5A"});
   document.getElementById("page-"+t).classList.add("active");
-  const tab = document.getElementById("tab-"+t);
-  tab.classList.add("on-"+t.toLowerCase());
-  if (editingId) cancelEdit(editingId);
+  const tab=document.getElementById("tab-"+t);
+  if(t==="D"){tab.classList.add("od");tab.querySelector(".tl").style.color="var(--o)"}
+  else{tab.classList.add("oa");tab.querySelector(".tl").style.color="var(--g)"}
+  if(eid)cancel(eid);window.scrollTo(0,0);
 }
-
-// ── Toggle grupo ─────────────────────────────────────────────────────
-function toggleGrupo(id, tipo) {
-  const body = document.getElementById("body-"+id);
-  const chev = document.getElementById("chev-"+id);
-  const grupo = document.getElementById("g-"+id);
-  const isOpen = body.classList.contains("open");
-  body.classList.toggle("open", !isOpen);
-  chev.classList.toggle("open", !isOpen);
-  grupo.classList.remove("open","open-d");
-  if (!isOpen) grupo.classList.add(tipo==="d"?"open-d":"open");
+function resetDone(){
+  dn={};
+  document.querySelectorAll(".sr").forEach(r=>r.classList.remove("dn"));
+  document.querySelectorAll(".sc2").forEach(c=>{if(c._o)c.textContent=c._o});
+  Object.keys(GT).forEach(g=>updGC(g));
 }
-
-// ── Reset ─────────────────────────────────────────────────────────────
-function resetDone() {
-  done = {};
-  document.querySelectorAll(".srow").forEach(r => r.classList.remove("done"));
-  document.querySelectorAll(".scirc").forEach((c,i) => {
-    const id = c.getAttribute("onclick")?.match(/'([^']+)'/)?.[1];
-    if (!id) return;
-    const num = parseInt(id.split("_").pop()) || 1;
-    c.textContent = num;
-  });
-  Object.keys(GRUPO_TOTAL).forEach(g => updateGroupCounter(g));
+function resetCargas(){
+  if(!confirm("Restaurar todas as cargas para os valores originais?"))return;
+  C={};save();renderAll();
 }
-function resetCargas() {
-  if (!confirm("Restaurar todas as cargas para os valores originais?")) return;
-  cargas = {};
-  saveData();
-  renderAllCargas();
-}
-
-// ── Init ──────────────────────────────────────────────────────────────
-loadData();
-renderAllCargas();
-</script>
-
-<div id="install-bar" style="position:fixed;bottom:0;left:0;right:0;max-width:480px;margin:0 auto;background:#0D1F0D;border-top:1px solid #2E4E2E;padding:10px 16px;z-index:300;display:flex;align-items:center;justify-content:space-between">
-  <div>
-    <div style="color:#4ADE80;font-size:11px;font-weight:800">📲 Instalar como App</div>
-    <div style="color:#7AAE7A;font-size:10px;margin-top:1px">Safari: Compartilhar → Tela Inicial</div>
-  </div>
-  <button onclick="document.getElementById('install-bar').style.display='none'" style="background:transparent;border:none;color:#4A6A4A;font-size:18px;cursor:pointer;padding:4px">✕</button>
-</div>
-<div style="height:56px"></div>
-
-
-<script>
-if ('serviceWorker' in navigator) {
-  const swBlob = new Blob([atob('CmNvbnN0IENBQ0hFID0gJ3RyZWluby1ibGFzdC12MSc7CnNlbGYuYWRkRXZlbnRMaXN0ZW5lcignaW5zdGFsbCcsIGUgPT4gewogIGUud2FpdFVudGlsKGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGMgPT4gYy5hZGRBbGwoWycuLycsIHNlbGYubG9jYXRpb24uaHJlZl0pKSk7CiAgc2VsZi5za2lwV2FpdGluZygpOwp9KTsKc2VsZi5hZGRFdmVudExpc3RlbmVyKCdhY3RpdmF0ZScsIGUgPT4gewogIGUud2FpdFVudGlsKGNhY2hlcy5rZXlzKCkudGhlbihrZXlzID0+IFByb21pc2UuYWxsKGtleXMuZmlsdGVyKGsgPT4gayAhPT0gQ0FDSEUpLm1hcChrID0+IGNhY2hlcy5kZWxldGUoaykpKSkpOwogIHNlbGYuY2xpZW50cy5jbGFpbSgpOwp9KTsKc2VsZi5hZGRFdmVudExpc3RlbmVyKCdmZXRjaCcsIGUgPT4gewogIGUucmVzcG9uZFdpdGgoY2FjaGVzLm1hdGNoKGUucmVxdWVzdCkudGhlbihyID0+IHIgfHwgZmV0Y2goZS5yZXF1ZXN0KS5jYXRjaCgoKSA9PiBjYWNoZXMubWF0Y2goJy4vJykpKSk7Cn0pOwo=')], {type: 'text/javascript'});
-  const swUrl = URL.createObjectURL(swBlob);
-  navigator.serviceWorker.register(swUrl).then(() => console.log('SW registered')).catch(e => console.log('SW error', e));
-}
-</script>
-
-</body>
-</html>
+window.addEventListener("load",()=>{
+  const bar=document.getElementById("sbar"),splash=document.getElementById("splash");
+  setTimeout(()=>bar.style.width="100%",50);
+  setTimeout(()=>{splash.style.opacity="0";setTimeout(()=>splash.style.display="none",400)},900);
+  load();renderAll();
+  document.querySelectorAll(".sc2").forEach(c=>{c._o=c.textContent});
+});
+</script></body></html>
